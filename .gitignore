@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# ai-context
+.ai-context
+
 # next.js
 /.next/
 /out/

@@ -7,6 +7,7 @@
 import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { VERIFICATION_CODE_TTL_MINUTES } from "./verification";
+import { PASSWORD_RESET_TTL_MINUTES } from "./password-reset";
 
 interface Mail {
   to: string;
@@ -63,6 +64,28 @@ export async function sendVerificationEmail(
         </div>
         <p>Код действителен в течение ${VERIFICATION_CODE_TTL_MINUTES} минут.</p>
         <p>Если вы не запрашивали этот код, проигнорируйте это письмо.</p>
+      </div>
+    `,
+  });
+}
+
+/** Письмо со ссылкой для сброса пароля. */
+export async function sendPasswordResetEmail(
+  email: string,
+  resetUrl: string,
+): Promise<void> {
+  await sendMail({
+    to: email,
+    subject: "Сброс пароля",
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 5px;">
+        <h2 style="color: #333;">Сброс пароля</h2>
+        <p>Вы запросили сброс пароля. Для продолжения перейдите по ссылке:</p>
+        <p style="text-align: center; margin: 20px 0;">
+          <a href="${resetUrl}" style="display: inline-block; padding: 10px 20px; background-color: #2563eb; color: #ffffff; text-decoration: none; border-radius: 5px;">Задать новый пароль</a>
+        </p>
+        <p>Ссылка действительна в течение ${PASSWORD_RESET_TTL_MINUTES} минут и работает один раз.</p>
+        <p>Если вы не запрашивали сброс пароля, просто проигнорируйте это письмо.</p>
       </div>
     `,
   });

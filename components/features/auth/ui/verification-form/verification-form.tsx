@@ -12,18 +12,15 @@ const RESEND_COOLDOWN_SECONDS = 60;
 
 interface VerificationFormProps {
   email: string;
-  password: string;
   onSuccess: () => void;
 }
 
 export const VerificationForm: React.FC<VerificationFormProps> = ({
   email,
-  password,
   onSuccess,
 }) => {
   const { form, error, onSubmit, isLoading } = useVerificationForm(
     email,
-    password,
     onSuccess,
   );
 

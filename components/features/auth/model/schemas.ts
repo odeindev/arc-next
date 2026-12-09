@@ -7,6 +7,14 @@ import { normalizeEmail } from "@/components/shared/lib/utils";
 // bcrypt учитывает только первые 72 байта пароля — длиннее смысла нет
 const PASSWORD_MAX_LENGTH = 72;
 
+const passwordRule = z
+  .string()
+  .min(6, "Пароль должен содержать минимум 6 символов")
+  .max(
+    PASSWORD_MAX_LENGTH,
+    `Пароль не должен быть длиннее ${PASSWORD_MAX_LENGTH} символов`,
+  );
+
 export const loginSchema = z.object({
   email: z.string().email("Введите корректный email"),
   password: z.string().min(1, "Введите пароль"),
@@ -15,13 +23,17 @@ export const loginSchema = z.object({
 export const registrationSchema = z
   .object({
     email: z.string().email("Введите корректный email"),
-    password: z
-      .string()
-      .min(6, "Пароль должен содержать минимум 6 символов")
-      .max(
-        PASSWORD_MAX_LENGTH,
-        `Пароль не должен быть длиннее ${PASSWORD_MAX_LENGTH} символов`,
-      ),
+    password: passwordRule,
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Пароли не совпадают",
+    path: ["confirmPassword"],
+  });
+
+export const newPasswordSchema = z
+  .object({
+    password: passwordRule,
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -68,4 +80,14 @@ export const verifyEmailRequestSchema = z.object({
 
 export const resendCodeRequestSchema = z.object({
   email: serverEmail,
+});
+
+export const resetPasswordRequestSchema = resendCodeRequestSchema;
+
+export const updatePasswordRequestSchema = z.object({
+  // токен — 32 случайных байта в hex
+  token: z
+    .string({ required_error: "Токен не предоставлен" })
+    .regex(/^[0-9a-f]{64}$/, "Недействительный токен"),
+  password: passwordRule,
 });

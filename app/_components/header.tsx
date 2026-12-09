@@ -2,23 +2,54 @@
 "use client";
 
 import { cn } from "@/components/shared/lib/utils";
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  Suspense,
+} from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { Container, Button } from "@/components/shared/ui";
 import { AuthModal, useAuthModal } from "@/components/widgets/auth-modal";
 import { navLinks } from "./links";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSession, signOut } from "next-auth/react";
 
 interface HeaderProps {
   className?: string;
 }
 
+type AuthView = "login" | "register" | "reset";
+
+// Открывает окно авторизации по адресу вида /?auth=login (например, из писем и со страниц сайта),
+// после чего убирает параметр из адреса.
+const OpenAuthFromQuery: React.FC<{ onOpen: (view: AuthView) => void }> = ({
+  onOpen,
+}) => {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const view = searchParams.get("auth");
+
+  useEffect(() => {
+    if (view === "login" || view === "register" || view === "reset") {
+      onOpen(view);
+      router.replace(pathname);
+    }
+  }, [view, pathname, router, onOpen]);
+
+  return null;
+};
+
 export const Header: React.FC<HeaderProps> = ({ className }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+  const { status } = useSession();
 
   // Используем хук для управления модальным окном
   const authModal = useAuthModal();
@@ -38,6 +69,16 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     authModal.open("register");
     setIsMenuOpen(false);
   }, [authModal]);
+
+  const handleOpenProfile = useCallback(() => {
+    router.push("/account");
+    setIsMenuOpen(false);
+  }, [router]);
+
+  const handleSignOut = useCallback(async () => {
+    setIsMenuOpen(false);
+    await signOut({ callbackUrl: "/" });
+  }, []);
 
   // Отслеживание скролла для изменения фона
   useEffect(() => {
@@ -98,6 +139,34 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
 
   const renderAuthButtons = (isMobile = false) => {
     const buttonClassName = isMobile ? "w-full" : "";
+
+    // Пока сессия определяется, ничего не показываем, чтобы не мигали кнопки «Войти»
+    if (status === "loading") return null;
+
+    if (status === "authenticated") {
+      return (
+        <div
+          className={cn(
+            "flex space-x-2",
+            isMobile && "flex-col space-x-0 space-y-2",
+          )}
+        >
+          <Button
+            color="turquoise"
+            text="Профиль"
+            className={buttonClassName}
+            onClick={handleOpenProfile}
+          />
+          <Button
+            color="red"
+            text="Выйти"
+            className={buttonClassName}
+            onClick={handleSignOut}
+          />
+        </div>
+      );
+    }
+
     return (
       <div
         className={cn(
@@ -203,6 +272,10 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
           </nav>
         </Container>
       </header>
+
+      <Suspense fallback={null}>
+        <OpenAuthFromQuery onOpen={authModal.open} />
+      </Suspense>
 
       {/* Auth Modal - рендерится отдельно */}
       <AuthModal

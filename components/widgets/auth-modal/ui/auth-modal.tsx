@@ -15,15 +15,12 @@ import {
 interface AuthModalProps {
   isOpen: boolean;
   view: "login" | "register" | "reset" | "verify";
-  verificationData: {
-    email: string;
-    password: string;
-  } | null;
+  verificationData: { email: string } | null;
   onClose: () => void;
   onSwitchToLogin: () => void;
   onSwitchToRegister: () => void;
   onSwitchToReset: () => void;
-  onSwitchToVerification: (data: { email: string; password: string }) => void;
+  onSwitchToVerification: (data: { email: string }) => void;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
@@ -42,10 +39,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     router.refresh();
   };
 
-  const handleRegistrationSuccess = (data: {
-    email: string;
-    password: string;
-  }) => {
+  const handleRegistrationSuccess = (data: { email: string }) => {
     onSwitchToVerification(data);
   };
 
@@ -92,7 +86,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       {view === "verify" && verificationData && (
         <VerificationForm
           email={verificationData.email}
-          password={verificationData.password}
           onSuccess={handleVerificationSuccess}
         />
       )}

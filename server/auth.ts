@@ -4,7 +4,21 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "@/server/db";
 import bcrypt from "bcryptjs";
 import { normalizeEmail } from "@/components/shared/lib/utils";
+import { confirmEmailWithCode } from "@/server/verification";
+import { verifyEmailRequestSchema } from "@/components/features/auth/model/schemas";
 import type { NextAuthOptions } from "next-auth";
+
+function toSessionUser(user: {
+  id: string;
+  email: string;
+  username: string | null;
+}) {
+  return {
+    id: user.id,
+    email: user.email,
+    name: user.username || null,
+  };
+}
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -34,18 +48,33 @@ export const authOptions: NextAuthOptions = {
         );
         if (!isValid) return null;
 
-        return {
-          id: user.id,
-          email: user.email,
-          name: user.username ?? null,
-        };
+        return toSessionUser(user);
+      },
+    }),
+    // Автовход сразу после подтверждения email: код из письма одновременно
+    // подтверждает адрес и создаёт сессию. Пароль в браузере хранить не нужно.
+    // Работает только для ещё не подтверждённого аккаунта и только один раз.
+    CredentialsProvider({
+      id: "email-code",
+      name: "Email code",
+      credentials: {
+        email: { label: "Email", type: "email" },
+        code: { label: "Код", type: "text" },
+      },
+      async authorize(credentials) {
+        const parsed = verifyEmailRequestSchema.safeParse(credentials);
+        if (!parsed.success) return null;
+
+        const user = await confirmEmailWithCode(
+          parsed.data.email,
+          parsed.data.code,
+        );
+        if (!user) return null;
+
+        return toSessionUser(user);
       },
     }),
   ],
-  pages: {
-    signIn: "/auth/login",
-    error: "/auth/error",
-  },
   session: {
     strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60, // 30 дней

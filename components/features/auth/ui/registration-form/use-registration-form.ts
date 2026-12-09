@@ -9,7 +9,6 @@ import type { RegistrationFormData } from "../../model/types";
 
 interface RegistrationResult {
   email: string;
-  password: string;
 }
 
 export const useRegistrationForm = (
@@ -32,10 +31,7 @@ export const useRegistrationForm = (
     try {
       await authApi.register(data.email, data.password);
 
-      onSuccess({
-        email: data.email,
-        password: data.password,
-      });
+      onSuccess({ email: data.email });
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);

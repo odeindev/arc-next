@@ -7,7 +7,7 @@ import { Button } from "@/components/shared/ui";
 import { useRegistrationForm } from "./use-registration-form";
 
 interface RegistrationFormProps {
-  onSuccess: (data: { email: string; password: string }) => void;
+  onSuccess: (data: { email: string }) => void;
 }
 
 export const RegistrationForm: React.FC<RegistrationFormProps> = ({

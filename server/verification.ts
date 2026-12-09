@@ -48,3 +48,33 @@ export async function replaceVerificationCode(userId: string): Promise<string> {
 
   return code;
 }
+
+/**
+ * Подтверждает email по коду. Работает только для ещё не подтверждённого аккаунта
+ * и только один раз: после успеха все коды пользователя удаляются.
+ * Возвращает пользователя или null (нет аккаунта, уже подтверждён, неверный/истёкший код).
+ */
+export async function confirmEmailWithCode(email: string, code: string) {
+  const user = await prisma.user.findFirst({
+    where: { email: { equals: email, mode: "insensitive" } },
+    include: { emailVerifications: true },
+  });
+
+  if (!user || user.emailVerified) return null;
+
+  const now = new Date();
+  const isValid = user.emailVerifications.some(
+    (v) => v.code === code && v.expiresAt > now,
+  );
+  if (!isValid) return null;
+
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: user.id },
+      data: { emailVerified: true },
+    }),
+    prisma.emailVerification.deleteMany({ where: { userId: user.id } }),
+  ]);
+
+  return user;
+}

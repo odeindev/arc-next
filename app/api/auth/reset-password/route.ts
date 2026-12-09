@@ -1,79 +1,77 @@
 // app/api/auth/reset-password/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/server/db";
-import { Resend } from "resend";
-import crypto from "crypto";
+import { resetPasswordRequestSchema } from "@/components/features/auth/model/schemas";
+import { sendPasswordResetEmail } from "@/server/email";
+import {
+  createPasswordResetToken,
+  getResetCooldownSeconds,
+} from "@/server/password-reset";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Один и тот же ответ для любого email, чтобы по нему нельзя было узнать, есть ли аккаунт
+const GENERIC_RESPONSE = {
+  message: "Если учётная запись существует, инструкции будут отправлены",
+};
 
 export async function POST(request: Request) {
+  let body: unknown;
   try {
-    const { email } = await request.json();
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
+  }
 
-    if (!email) {
-      return NextResponse.json({ error: "Email обязателен" }, { status: 400 });
-    }
+  const parsed = resetPasswordRequestSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0].message },
+      { status: 400 },
+    );
+  }
+  const { email } = parsed.data;
 
-    // Проверяем существование пользователя
-    const user = await prisma.user.findUnique({
-      where: { email },
-    });
-
-    if (!user) {
-      // По соображениям безопасности возвращаем 200 даже если пользователь не найден
-      // но не отправляем email
+  try {
+    // Адрес сайта берём только из настроек: адрес из заголовков запроса подделывается,
+    // и в письмо могла бы попасть ссылка на чужой сайт.
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "");
+    if (!appUrl) {
+      console.error("Не задана переменная окружения NEXT_PUBLIC_APP_URL");
       return NextResponse.json(
-        {
-          message:
-            "Если учетная запись существует, инструкции будут отправлены",
-        },
-        { status: 200 },
+        { error: "Произошла ошибка при обработке запроса" },
+        { status: 500 },
       );
     }
 
-    // Генерируем токен для сброса пароля
-    const token = crypto.randomBytes(32).toString("hex");
-    const expiresAt = new Date(Date.now() + 3600000); // Токен действителен 1 час
-
-    // Удаляем старые токены и создаем новый токен сброса пароля
-    await prisma.$transaction([
-      // Удаляем существующие токены сброса пароля для этого пользователя
-      prisma.passwordReset.deleteMany({
-        where: { userId: user.id },
-      }),
-      // Создаем новую запись сброса пароля
-      prisma.passwordReset.create({
-        data: {
-          userId: user.id,
-          token: token,
-          expiresAt: expiresAt,
-        },
-      }),
-    ]);
-
-    // Формируем URL для сброса пароля
-    const resetUrl = `${process.env.NEXT_PUBLIC_APP_URL}/reset-password/${token}`;
-
-    // Отправляем email с инструкциями
-    await resend.emails.send({
-      from: "noreply@yourdomain.com",
-      to: email,
-      subject: "Сброс пароля",
-      html: `
-        <div>
-          <h1>Сброс пароля</h1>
-          <p>Вы запросили сброс пароля. Для продолжения перейдите по ссылке:</p>
-          <a href="${resetUrl}">Сбросить пароль</a>
-          <p>Ссылка действительна в течение 1 часа.</p>
-          <p>Если вы не запрашивали сброс пароля, проигнорируйте это сообщение.</p>
-        </div>
-      `,
+    const user = await prisma.user.findFirst({
+      where: { email: { equals: email, mode: "insensitive" } },
     });
 
-    return NextResponse.json(
-      { message: "Инструкции по сбросу пароля отправлены на ваш email" },
-      { status: 200 },
-    );
+    // Для неподтверждённого аккаунта сброс не нужен: его завершают повторной регистрацией
+    if (!user || !user.emailVerified) {
+      return NextResponse.json(GENERIC_RESPONSE);
+    }
+
+    // Слишком частые запросы молча пропускаем
+    if ((await getResetCooldownSeconds(user.id)) > 0) {
+      return NextResponse.json(GENERIC_RESPONSE);
+    }
+
+    const token = await createPasswordResetToken(user.id);
+
+    try {
+      await sendPasswordResetEmail(
+        user.email,
+        `${appUrl}/reset-password/${token}`,
+      );
+    } catch (emailError) {
+      console.error("Ошибка отправки письма со сбросом пароля:", emailError);
+      return NextResponse.json(
+        { error: "Не удалось отправить письмо. Попробуйте ещё раз позже." },
+        { status: 500 },
+      );
+    }
+
+    return NextResponse.json(GENERIC_RESPONSE);
   } catch (error) {
     console.error("Ошибка при обработке запроса на сброс пароля:", error);
     return NextResponse.json(

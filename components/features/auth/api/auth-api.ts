@@ -20,12 +20,24 @@ export const authApi = {
   register: (email: string, password: string) =>
     postJson("/api/auth/register", { email, password }, "Ошибка регистрации"),
 
-  verifyEmail: (email: string, code: string) =>
-    postJson("/api/auth/verify-email", { email, code }, "Ошибка верификации"),
-
   resendCode: (email: string) =>
     postJson("/api/auth/resend-code", { email }, "Не удалось отправить код"),
 
   resetPassword: (email: string) =>
     postJson("/api/auth/reset-password", { email }, "Ошибка сброса пароля"),
+
+  // true, если ссылка из письма ещё действительна
+  validateResetToken: async (token: string): Promise<boolean> => {
+    const response = await fetch(
+      `/api/auth/validate-reset-token?token=${encodeURIComponent(token)}`,
+    );
+    return response.ok;
+  },
+
+  updatePassword: (token: string, password: string) =>
+    postJson(
+      "/api/auth/update-password",
+      { token, password },
+      "Не удалось обновить пароль",
+    ),
 };

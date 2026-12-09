@@ -6,7 +6,6 @@ type AuthView = "login" | "register" | "reset" | "verify";
 
 interface VerificationData {
   email: string;
-  password: string;
 }
 
 export const useAuthModal = () => {

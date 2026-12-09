@@ -1,20 +1,22 @@
 // app/client-layout.tsx
-'use client';
+"use client";
 
-import { SessionProvider } from 'next-auth/react';
-import { Header, Footer } from '../components/shared';
-import { AuthProvider } from '@/components/shared/context/auth-context';
+import { SessionProvider } from "next-auth/react";
+import { Header } from "./_components/header";
+import { Footer } from "./_components/footer";
 
-export default function ClientLayout({ children }: { children: React.ReactNode }) {
+export default function ClientLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <SessionProvider>
-      <AuthProvider>
-        <main className="min-h-screen">
-          <Header />
-          {children}
-          <Footer />
-        </main>
-      </AuthProvider>
+      <main className="min-h-screen">
+        <Header />
+        {children}
+        <Footer />
+      </main>
     </SessionProvider>
   );
 }

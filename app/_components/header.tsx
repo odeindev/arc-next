@@ -1,4 +1,4 @@
-// components/shared/header.tsx
+// app/_components/header.tsx
 "use client";
 
 import { cn } from "@/components/shared/lib/utils";
@@ -8,7 +8,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { Container, Button } from "@/components/shared/ui";
 import { AuthModal, useAuthModal } from "@/components/widgets/auth-modal";
-import { navLinks } from "@/public/data/links";
+import { navLinks } from "./links";
 import { usePathname } from "next/navigation";
 
 interface HeaderProps {

@@ -29,7 +29,9 @@ export const useVerificationForm = (email: string, onSuccess: () => void) => {
       });
 
       if (!result?.ok) {
-        setError("Неверный или истёкший код подтверждения");
+        setError(
+          "Неверный или истёкший код. После нескольких неверных попыток запросите новый код кнопкой ниже",
+        );
         return;
       }
 

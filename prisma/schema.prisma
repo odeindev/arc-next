@@ -47,6 +47,7 @@ model EmailVerification {
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId     String
   code       String
+  attempts   Int      @default(0)
   expiresAt  DateTime
   createdAt  DateTime @default(now())
 }

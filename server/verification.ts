@@ -1,6 +1,7 @@
 // server/verification.ts
 // Серверные помощники для кодов подтверждения email.
 import { randomInt } from "crypto";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/server/db";
 
 /** Срок жизни кода подтверждения. Используется и в БД, и в тексте письма. */
@@ -8,6 +9,13 @@ export const VERIFICATION_CODE_TTL_MINUTES = 30;
 
 /** Минимальная пауза между отправками кода одному пользователю. */
 export const VERIFICATION_RESEND_COOLDOWN_SECONDS = 60;
+
+/**
+ * Сколько раз можно вводить один и тот же код (верно или неверно).
+ * 6 цифр — это 1 000 000 вариантов; без лимита код можно подобрать перебором.
+ * После исчерпания попыток нужно запросить новый код (у него счётчик с нуля).
+ */
+export const VERIFICATION_MAX_ATTEMPTS = 5;
 
 /** 6-значный код из криптографического генератора (а не Math.random). */
 export function generateVerificationCode(): string {
@@ -34,7 +42,7 @@ export async function getResendCooldownSeconds(
   );
 }
 
-/** Удаляет старые коды пользователя, создаёт новый и возвращает его. */
+/** Удаляет старые коды пользователя, создаёт новый (со счётчиком попыток 0) и возвращает его. */
 export async function replaceVerificationCode(userId: string): Promise<string> {
   const code = generateVerificationCode();
   const expiresAt = new Date(
@@ -52,21 +60,50 @@ export async function replaceVerificationCode(userId: string): Promise<string> {
 /**
  * Подтверждает email по коду. Работает только для ещё не подтверждённого аккаунта
  * и только один раз: после успеха все коды пользователя удаляются.
- * Возвращает пользователя или null (нет аккаунта, уже подтверждён, неверный/истёкший код).
+ * На один код даётся не больше VERIFICATION_MAX_ATTEMPTS попыток.
+ * Возвращает пользователя или null (нет аккаунта, уже подтверждён,
+ * неверный/истёкший код, попытки исчерпаны).
  */
 export async function confirmEmailWithCode(email: string, code: string) {
   const user = await prisma.user.findFirst({
     where: { email: { equals: email, mode: "insensitive" } },
-    include: { emailVerifications: true },
+    include: {
+      emailVerifications: {
+        where: { expiresAt: { gt: new Date() } },
+        orderBy: { createdAt: "desc" },
+        take: 1,
+      },
+    },
   });
 
   if (!user || user.emailVerified) return null;
 
-  const now = new Date();
-  const isValid = user.emailVerifications.some(
-    (v) => v.code === code && v.expiresAt > now,
-  );
-  if (!isValid) return null;
+  const verification = user.emailVerifications[0];
+  if (!verification) return null;
+
+  // Сначала засчитываем попытку, и только потом сравниваем код. Увеличение счётчика
+  // выполняется одной командой в БД, поэтому параллельные запросы не обходят лимит.
+  let attempts: number;
+  try {
+    const updated = await prisma.emailVerification.update({
+      where: { id: verification.id },
+      data: { attempts: { increment: 1 } },
+      select: { attempts: true },
+    });
+    attempts = updated.attempts;
+  } catch (error) {
+    // Запись успели удалить (например, выслан новый код) — считаем код недействительным
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2025"
+    ) {
+      return null;
+    }
+    throw error;
+  }
+
+  if (attempts > VERIFICATION_MAX_ATTEMPTS) return null;
+  if (verification.code !== code) return null;
 
   await prisma.$transaction([
     prisma.user.update({

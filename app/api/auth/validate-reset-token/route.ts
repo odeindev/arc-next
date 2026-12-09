@@ -1,16 +1,16 @@
 // app/api/auth/validate-reset-token/route.ts
-import { NextResponse } from 'next/server';
-import { prisma } from '@/prisma/prisma-client';
+import { NextResponse } from "next/server";
+import { prisma } from "@/server/db";
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    const token = searchParams.get('token');
+    const token = searchParams.get("token");
 
     if (!token) {
       return NextResponse.json(
-        { error: 'Токен не предоставлен' },
-        { status: 400 }
+        { error: "Токен не предоставлен" },
+        { status: 400 },
       );
     }
 
@@ -19,30 +19,27 @@ export async function GET(request: Request) {
       where: {
         token: token,
         expiresAt: {
-          gt: new Date()  // Токен не должен быть просрочен
-        }
+          gt: new Date(), // Токен не должен быть просрочен
+        },
       },
       include: {
-        user: true
-      }
+        user: true,
+      },
     });
 
     if (!passwordReset) {
       return NextResponse.json(
-        { error: 'Недействительный или истекший токен' },
-        { status: 400 }
+        { error: "Недействительный или истекший токен" },
+        { status: 400 },
       );
     }
 
-    return NextResponse.json(
-      { valid: true },
-      { status: 200 }
-    );
+    return NextResponse.json({ valid: true }, { status: 200 });
   } catch (error) {
-    console.error('Ошибка при проверке токена:', error);
+    console.error("Ошибка при проверке токена:", error);
     return NextResponse.json(
-      { error: 'Произошла ошибка при проверке токена' },
-      { status: 500 }
+      { error: "Произошла ошибка при проверке токена" },
+      { status: 500 },
     );
   }
 }

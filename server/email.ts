@@ -1,4 +1,4 @@
-// components/shared/lib/email.ts
+// server/email.ts
 //
 // Отправка писем. Способ выбирается по переменным окружения, а не по NODE_ENV:
 //   SMTP_HOST (+ SMTP_PORT)  — SMTP-сервер; для разработки это Mailpit (localhost:1025).

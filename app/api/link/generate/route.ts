@@ -1,6 +1,7 @@
+// @app/api/link/generate/route.ts
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/components/shared/config/auth-options";
-import { prisma } from "@/prisma/prisma-client";
+import { authOptions } from "@/server/auth";
+import { prisma } from "@/server/db";
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 

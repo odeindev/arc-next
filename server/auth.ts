@@ -1,7 +1,7 @@
-// @components/shared/config/auth-options.ts
+// server/auth.ts
 
 import CredentialsProvider from "next-auth/providers/credentials";
-import { prisma } from "@/prisma/prisma-client";
+import { prisma } from "@/server/db";
 import bcrypt from "bcryptjs";
 import { normalizeEmail } from "@/components/shared/lib/utils";
 import type { NextAuthOptions } from "next-auth";

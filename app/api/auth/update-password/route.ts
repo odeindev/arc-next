@@ -1,7 +1,7 @@
 // app/api/auth/update-password/route.ts
-import { NextResponse } from 'next/server';
-import { prisma } from '@/prisma/prisma-client';
-import bcryptjs from 'bcryptjs';
+import { NextResponse } from "next/server";
+import { prisma } from "@/server/db";
+import bcryptjs from "bcryptjs";
 
 export async function POST(request: Request) {
   try {
@@ -9,8 +9,8 @@ export async function POST(request: Request) {
 
     if (!token || !password) {
       return NextResponse.json(
-        { error: 'Токен и пароль обязательны' },
-        { status: 400 }
+        { error: "Токен и пароль обязательны" },
+        { status: 400 },
       );
     }
 
@@ -19,18 +19,18 @@ export async function POST(request: Request) {
       where: {
         token: token,
         expiresAt: {
-          gt: new Date()  // Токен не должен быть просрочен
-        }
+          gt: new Date(), // Токен не должен быть просрочен
+        },
       },
       include: {
-        user: true
-      }
+        user: true,
+      },
     });
 
     if (!passwordReset) {
       return NextResponse.json(
-        { error: 'Недействительный или истекший токен' },
-        { status: 400 }
+        { error: "Недействительный или истекший токен" },
+        { status: 400 },
       );
     }
 
@@ -43,24 +43,24 @@ export async function POST(request: Request) {
       prisma.user.update({
         where: { id: passwordReset.userId },
         data: {
-          password: hashedPassword
-        }
+          password: hashedPassword,
+        },
       }),
       // Удаляем все токены сброса пароля этого пользователя
       prisma.passwordReset.deleteMany({
-        where: { userId: passwordReset.userId }
-      })
+        where: { userId: passwordReset.userId },
+      }),
     ]);
 
     return NextResponse.json(
-      { message: 'Пароль успешно обновлен' },
-      { status: 200 }
+      { message: "Пароль успешно обновлен" },
+      { status: 200 },
     );
   } catch (error) {
-    console.error('Ошибка при обновлении пароля:', error);
+    console.error("Ошибка при обновлении пароля:", error);
     return NextResponse.json(
-      { error: 'Произошла ошибка при обновлении пароля' },
-      { status: 500 }
+      { error: "Произошла ошибка при обновлении пароля" },
+      { status: 500 },
     );
   }
 }

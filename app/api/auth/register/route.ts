@@ -2,13 +2,13 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { Prisma } from "@prisma/client";
-import { prisma } from "@/prisma/prisma-client";
+import { prisma } from "@/server/db";
 import { registerRequestSchema } from "@/components/features/auth/model/schemas";
-import { sendVerificationEmail } from "@/components/shared/lib/email";
+import { sendVerificationEmail } from "@/server/email";
 import {
   getResendCooldownSeconds,
   replaceVerificationCode,
-} from "@/components/shared/lib/verification";
+} from "@/server/verification";
 
 const ALREADY_EXISTS = "Пользователь с таким email уже существует";
 

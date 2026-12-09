@@ -1,7 +1,7 @@
-// components/shared/lib/verification.ts
+// server/verification.ts
 // Серверные помощники для кодов подтверждения email.
 import { randomInt } from "crypto";
-import { prisma } from "@/prisma/prisma-client";
+import { prisma } from "@/server/db";
 
 /** Срок жизни кода подтверждения. Используется и в БД, и в тексте письма. */
 export const VERIFICATION_CODE_TTL_MINUTES = 30;

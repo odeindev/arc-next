@@ -1,12 +1,12 @@
 // @app/api/auth/resend-code/route.ts
 import { NextResponse } from "next/server";
-import { prisma } from "@/prisma/prisma-client";
+import { prisma } from "@/server/db";
 import { resendCodeRequestSchema } from "@/components/features/auth/model/schemas";
-import { sendVerificationEmail } from "@/components/shared/lib/email";
+import { sendVerificationEmail } from "@/server/email";
 import {
   getResendCooldownSeconds,
   replaceVerificationCode,
-} from "@/components/shared/lib/verification";
+} from "@/server/verification";
 
 // Один и тот же ответ для всех случаев, чтобы по нему нельзя было узнать,
 // зарегистрирован ли email.

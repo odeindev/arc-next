@@ -1,6 +1,7 @@
-import { prisma } from "@/prisma/prisma-client";
+// @app/api/purchases/complete/route.ts
+import { prisma } from "@/server/db";
 import { NextResponse } from "next/server";
-import { validatePluginSecret } from "@/prisma/lib/plugin-auth";
+import { validatePluginSecret } from "@/server/plugin-auth";
 
 export async function POST(request: Request) {
   if (!validatePluginSecret(request)) {

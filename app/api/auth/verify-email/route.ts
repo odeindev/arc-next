@@ -1,6 +1,6 @@
 // @app/api/auth/verify-email/route.ts
 import { NextResponse } from "next/server";
-import { prisma } from "@/prisma/prisma-client";
+import { prisma } from "@/server/db";
 import { verifyEmailRequestSchema } from "@/components/features/auth/model/schemas";
 
 const INVALID_CODE = "Неверный или истёкший код подтверждения";

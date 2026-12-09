@@ -1,28 +1,27 @@
 //components/features/auth/ui/registration-form/registration-form.tsx
 
-'use client';
+"use client";
 
-import React from 'react';
-import { Button } from '@/components/shared/ui';
-import { useRegistrationForm } from './use-registration-form';
+import React from "react";
+import { Button } from "@/components/shared/ui";
+import { useRegistrationForm } from "./use-registration-form";
 
 interface RegistrationFormProps {
-  onSuccess: (data: { 
-    email: string; 
-    password: string;
-    devCode?: string 
-  }) => void;
+  onSuccess: (data: { email: string; password: string }) => void;
 }
 
-export const RegistrationForm: React.FC<RegistrationFormProps> = ({ 
-  onSuccess
+export const RegistrationForm: React.FC<RegistrationFormProps> = ({
+  onSuccess,
 }) => {
   const { form, error, onSubmit, isLoading } = useRegistrationForm(onSuccess);
 
   return (
     <form className="space-y-6" onSubmit={onSubmit}>
       <div>
-        <label htmlFor="email" className="block text-sm font-medium leading-6 text-white">
+        <label
+          htmlFor="email"
+          className="block text-sm font-medium leading-6 text-white"
+        >
           Электронный адрес
         </label>
         <div className="mt-2">
@@ -30,7 +29,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             id="email"
             type="email"
             autoComplete="email"
-            {...form.register('email')}
+            {...form.register("email")}
             className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
           />
         </div>
@@ -42,7 +41,10 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium leading-6 text-white">
+        <label
+          htmlFor="password"
+          className="block text-sm font-medium leading-6 text-white"
+        >
           Пароль
         </label>
         <div className="mt-2">
@@ -50,7 +52,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             id="password"
             type="password"
             autoComplete="new-password"
-            {...form.register('password')}
+            {...form.register("password")}
             className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
           />
         </div>
@@ -62,7 +64,10 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       </div>
 
       <div>
-        <label htmlFor="confirm-password" className="block text-sm font-medium leading-6 text-white">
+        <label
+          htmlFor="confirm-password"
+          className="block text-sm font-medium leading-6 text-white"
+        >
           Подтвердите пароль
         </label>
         <div className="mt-2">
@@ -70,7 +75,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             id="confirm-password"
             type="password"
             autoComplete="new-password"
-            {...form.register('confirmPassword')}
+            {...form.register("confirmPassword")}
             className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
           />
         </div>
@@ -88,11 +93,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       )}
 
       <div className="flex justify-around">
-        <Button
-          color="blue"
-          text="Зарегистрироваться"
-          disabled={isLoading}
-        />
+        <Button color="blue" text="Зарегистрироваться" disabled={isLoading} />
       </div>
     </form>
   );

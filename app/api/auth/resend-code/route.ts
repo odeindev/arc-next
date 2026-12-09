@@ -1,82 +1,74 @@
 // @app/api/auth/resend-code/route.ts
-import { prisma } from '@/prisma/prisma-client';
-import { NextResponse } from 'next/server';
-import { generateVerificationCode, sendVerificationEmail } from '@/components/shared/lib/email';
+import { NextResponse } from "next/server";
+import { prisma } from "@/prisma/prisma-client";
+import { resendCodeRequestSchema } from "@/components/features/auth/model/schemas";
+import { sendVerificationEmail } from "@/components/shared/lib/email";
+import {
+  getResendCooldownSeconds,
+  replaceVerificationCode,
+} from "@/components/shared/lib/verification";
+
+// Один и тот же ответ для всех случаев, чтобы по нему нельзя было узнать,
+// зарегистрирован ли email.
+const GENERIC_RESPONSE = {
+  success: true,
+  message:
+    "Если аккаунт существует и ещё не подтверждён, новый код отправлен на email",
+};
 
 export async function POST(req: Request) {
+  let body: unknown;
   try {
-    const { email } = await req.json();
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
+  }
 
-    // Проверяем, существует ли пользователь
-    const user = await prisma.user.findUnique({
-      where: { email },
-    });
-
-    if (!user) {
-      return NextResponse.json(
-        { error: 'Пользователь не найден' },
-        { status: 404 }
-      );
-    }
-
-    if (user.emailVerified) {
-      return NextResponse.json(
-        { error: 'Email уже подтвержден' },
-        { status: 400 }
-      );
-    }
-
-    // Генерируем новый код
-    const verificationCode = generateVerificationCode();
-    
-    // Создаем дату истечения кода (например, 24 часа)
-    const expiresAt = new Date();
-    expiresAt.setHours(expiresAt.getHours() + 24);
-
-    // Удаляем старые коды и создаем новый
-    await prisma.$transaction([
-      // Удалить старые коды
-      prisma.emailVerification.deleteMany({
-        where: { userId: user.id },
-      }),
-      // Создать новый код
-      prisma.emailVerification.create({
-        data: {
-          userId: user.id,
-          code: verificationCode,
-          expiresAt: expiresAt,
-        },
-      }),
-    ]);
-
-    const isDevelopment = process.env.NODE_ENV === 'development';
-    
-    try {
-      // Отправляем новый код
-      await sendVerificationEmail(email, verificationCode);
-    } catch (emailError) {
-      // В режиме разработки игнорируем ошибки отправки
-      if (!isDevelopment) {
-        console.error('Ошибка отправки email:', emailError);
-        return NextResponse.json(
-          { 
-            error: 'Не удалось отправить новый код подтверждения. Пожалуйста, попробуйте еще раз или обратитесь в поддержку.' 
-          },
-          { status: 500 }
-        );
-      }
-    }
-
-    return NextResponse.json({ 
-      success: true, 
-      message: 'Новый код подтверждения отправлен',
-      ...(isDevelopment ? { devCode: verificationCode } : {})
-    });
-  } catch (error) {
-    console.error('Ошибка отправки кода:', error);
+  const parsed = resendCodeRequestSchema.safeParse(body);
+  if (!parsed.success) {
     return NextResponse.json(
-      { error: 'Внутренняя ошибка сервера' },
-      { status: 500 }
+      { error: parsed.error.issues[0].message },
+      { status: 400 },
+    );
+  }
+  const { email } = parsed.data;
+
+  try {
+    const user = await prisma.user.findFirst({
+      where: { email: { equals: email, mode: "insensitive" } },
+    });
+
+    if (!user || user.emailVerified) {
+      return NextResponse.json(GENERIC_RESPONSE);
+    }
+
+    // Слишком частые запросы молча пропускаем: новое письмо не отправляется
+    const waitSeconds = await getResendCooldownSeconds(user.id);
+    if (waitSeconds > 0) {
+      return NextResponse.json(GENERIC_RESPONSE);
+    }
+
+    const code = await replaceVerificationCode(user.id);
+
+    try {
+      await sendVerificationEmail(user.email, code);
+    } catch (emailError) {
+      console.error("Ошибка отправки email:", emailError);
+      return NextResponse.json(
+        {
+          error:
+            "Не удалось отправить новый код подтверждения. Пожалуйста, попробуйте ещё раз или обратитесь в поддержку.",
+        },
+        { status: 500 },
+      );
+    }
+
+    return NextResponse.json(GENERIC_RESPONSE);
+  } catch (error) {
+    console.error("Ошибка отправки кода:", error);
+    return NextResponse.json(
+      { error: "Внутренняя ошибка сервера" },
+      { status: 500 },
     );
   }
 }

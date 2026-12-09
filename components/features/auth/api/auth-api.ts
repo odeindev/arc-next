@@ -1,49 +1,31 @@
 // ============================================
 // features/auth/api/auth-api.ts
 // ============================================
+async function postJson(url: string, body: unknown, fallbackError: string) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.error || fallbackError);
+  }
+
+  return response.json();
+}
+
 export const authApi = {
-    register: async (email: string, password: string) => {
-      const response = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      });
-  
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || 'Ошибка регистрации');
-      }
-  
-      return response.json();
-    },
-  
-    verifyEmail: async (email: string, code: string) => {
-      const response = await fetch('/api/auth/verify-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, code })
-      });
-  
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || 'Ошибка верификации');
-      }
-  
-      return response.json();
-    },
-  
-    resetPassword: async (email: string) => {
-      const response = await fetch('/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
-      });
-  
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || 'Ошибка сброса пароля');
-      }
-  
-      return response.json();
-    }
-  };
+  register: (email: string, password: string) =>
+    postJson("/api/auth/register", { email, password }, "Ошибка регистрации"),
+
+  verifyEmail: (email: string, code: string) =>
+    postJson("/api/auth/verify-email", { email, code }, "Ошибка верификации"),
+
+  resendCode: (email: string) =>
+    postJson("/api/auth/resend-code", { email }, "Не удалось отправить код"),
+
+  resetPassword: (email: string) =>
+    postJson("/api/auth/reset-password", { email }, "Ошибка сброса пароля"),
+};

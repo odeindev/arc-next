@@ -155,7 +155,7 @@ const UserProfile: React.FC<Props> = ({ className, ...providedProps }) => {
   // Пока идет загрузка данных
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-stone bg-surface-deep">
+      <div className="flex justify-center items-center min-h-screen texture-quartz bg-surface-deep">
         <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-cool"></div>
       </div>
     );
@@ -185,9 +185,9 @@ const UserProfile: React.FC<Props> = ({ className, ...providedProps }) => {
   };
 
   return (
-    <div className={cn("relative min-h-screen bg-stone bg-surface-deep/70", className)}>
+    <div className={cn("relative min-h-screen texture-quartz bg-surface-deep", className)}>
       <main className="container mx-auto px-4 py-12">
-        <div className="bg-gradient-to-br from-surface to-surface-raised text-fg p-8 rounded-xl shadow-xl max-w-6xl mx-auto">
+        <div className="text-fg p-8 max-w-6xl mx-auto">
           {/* Верхняя секция с профилем */}
           <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-10 pb-6 border-b border-line">
             <div className="relative group w-32 h-32 rounded-full overflow-hidden border-4 border-line hover:border-cool transition-all">

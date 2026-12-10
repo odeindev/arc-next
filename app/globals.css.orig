@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ==========================================================================
+   ЦВЕТОВЫЕ ТОКЕНЫ
+   --------------------------------------------------------------------------
+   Единственное место, где живёт палитра проекта.
+   В компонентах используем ТОЛЬКО семантические классы:
+     bg-surface, text-fg-muted, border-line, text-primary, bg-danger/20 ...
+   и не используем сырые цвета (slate-*, amber-*, white, #hex, rgba()).
+
+   Чтобы сменить палитру — правим значения здесь. Чтобы добавить светлую
+   тему — переопределяем те же токены в селекторе (напр. .light { ... }).
+   Нейтрали и акценты — собственные значения с индиговым оттенком.
+   ========================================================================== */
+@theme {
+  /* ── Фон и поверхности (от самой тёмной к самой светлой) ── */
+  --color-page: #090b12;              /* фон <body> */
+  --color-surface-deep: #0f121c;  /* утопленные блоки, инпуты-коды */
+  --color-surface: #161a27;       /* основной фон секций и карточек */
+  --color-surface-raised: #242a3d;/* приподнятые блоки внутри секций */
+  --color-surface-hover: #30374e; /* hover/градиенты поверх raised */
+  --color-surface-active: #4a5270;/* сильный hover/active */
+  --color-scrim: var(--color-black);             /* затемнение под модалками, оверлеи на фото */
+  --color-highlight: var(--color-white);         /* светлые полупрозрачные подсветки (bg-highlight/10) */
+
+  /* ── Текст ── */
+  --color-fg: #f4f3f7;                /* основной текст и заголовки */
+  --color-fg-soft: #dfe0ea;       /* подзаголовки, крупный второстепенный текст */
+  --color-fg-secondary: #c3c6d6;  /* обычный второстепенный текст */
+  --color-fg-muted: #a8acc1; /* подписи, иконки (≥4.5:1 на surface-raised) */
+  --color-fg-subtle: #969bb2;     /* третичный текст (slate-500 давал 2.2–3.1:1 — ниже нормы) */
+  --color-fg-inverse: #10131d;    /* текст на светлых/акцентных заливках */
+
+  /* ── Границы ── */
+  --color-line-subtle: #282e42;
+  --color-line: #363d56;
+  --color-line-strong: #5b6485;
+
+  /* ── Основной акцент бренда (янтарь) ── */
+  --color-primary: #ffb82e;
+  --color-primary-soft: #ffce70;
+  --color-primary-hover: #eda012;
+  --color-primary-deep: #cf8508;
+  --color-primary-foreground: #1c1405;
+
+  /* ── Единственный холодный акцент: навигация, ссылки, информация ── */
+  --color-cool-light: #b8edee;
+  --color-cool-soft: #84dee2;
+  --color-cool: #4cccd4;
+  --color-cool-deep: #1f98a6;
+
+  /* ── Статусы ── */
+  --color-success: #5fd08a;
+  --color-success-strong: #34b569;
+  --color-danger: #ff7b72;
+  --color-danger-strong: #e5534b;
+  --color-danger-deep: #a8322d;
+  --color-warning: var(--color-orange-400);
+  --color-warning-strong: var(--color-orange-500);
+  --color-warning-deep: var(--color-orange-700);
+
+  /* ── Поля ввода ── */
+  --color-field: var(--color-amber-50);
+  --color-field-fg: var(--color-gray-900);
+  --color-focus: #1f98a6;        /* кольцо фокуса в полях */
+
+  /* ── Декоративные градиенты ── */
+  --color-alt: var(--color-purple-500);          /* страница 404 */
+  --color-alt-deep: var(--color-purple-700);
+  --color-alt-2: var(--color-indigo-500);
+  --color-alt-2-deep: var(--color-indigo-600);
+  --color-glow: #ffdc00;                         /* золотое свечение иконок/кнопок */
+
+  /* ── Скроллбар ── */
+  --color-scroll-track: #0f121c;
+  --color-scroll-thumb: #363d56;
+  --color-scroll-thumb-hover: #5b6485;
+
+  /* ── Алиасы для shadcn/ui: новые компоненты shadcn заработают сразу ── */
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-fg);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-fg);
+  --color-popover: var(--color-surface-raised);
+  --color-popover-foreground: var(--color-fg);
+  --color-secondary: var(--color-surface-raised);
+  --color-secondary-foreground: var(--color-fg);
+  --color-muted: var(--color-surface-raised);
+  --color-muted-foreground: var(--color-fg-muted);
+  --color-accent: var(--color-surface-hover);
+  --color-accent-foreground: var(--color-fg);
+  --color-destructive: var(--color-danger-strong);
+  --color-destructive-foreground: var(--color-fg);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-primary);
+
+  --radius: 0.75rem;
+}
+
+:root {
+  --font-mulish: 'Mulish', sans-serif;
+  --font-chakra-petch: 'Chakra Petch', sans-serif;
+}
+
+/* ── Анимации модальных окон ── */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes fadeInScale {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeOutScale {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+
+.animate-fadeIn { animation: fadeIn 0.3s ease-in-out; }
+.animate-fadeOut { animation: fadeOut 0.3s ease-in-out; }
+.animate-scaleIn { animation: fadeInScale 0.3s ease-out forwards; }
+.modal-enter { animation: fadeInScale 0.3s ease-out forwards; }
+.modal-exit { animation: fadeOutScale 0.3s ease-out forwards; }
+
+/* ── Страницы FAQ / Правила (раньше жили в <style jsx global> в rules-page) ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes section-highlight-animation {
+  0% { background-color: transparent; }
+  30% { background-color: color-mix(in srgb, var(--color-warning) 30%, transparent); }
+  100% { background-color: transparent; }
+}
+
+.animate-fade-in { animation: fadeInUp 0.5s ease-in-out; }
+.section-highlight { animation: section-highlight-animation 1.8s ease-in-out; }
+
+/* ── Скроллбар ── */
+body::-webkit-scrollbar { width: 12px !important; }
+body::-webkit-scrollbar-track { background-color: var(--color-scroll-track) !important; }
+body::-webkit-scrollbar-thumb {
+  background-color: var(--color-scroll-thumb) !important;
+  border-radius: 10px !important;
+  border: 3px solid var(--color-scroll-track) !important;
+}
+body::-webkit-scrollbar-thumb:hover { background-color: var(--color-scroll-thumb-hover) !important; }
+body::-webkit-scrollbar-corner { background-color: var(--color-scroll-track) !important; }
+
+/* ── Доступность: уважаем системную настройку «уменьшить движение» ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Греческий мотив спавна: меандр под шапкой и колонны по краям ── */
+.bg-stone {
+  background-image:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyMCcgc2hhcGUtcmVuZGVyaW5nPSdjcmlzcEVkZ2VzJz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nNCcgeT0nMCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzgnIHk9JzAnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScxMicgeT0nMCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzE2JyB5PScwJyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nMCcgeT0nNCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzE2JyB5PSc0JyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nMCcgeT0nOCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzgnIHk9JzgnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScxMicgeT0nOCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzE2JyB5PSc4JyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nMCcgeT0nMTInIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PSc4JyB5PScxMicgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzAnIHk9JzE2JyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nOCcgeT0nMTYnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScxMicgeT0nMTYnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScxNicgeT0nMTYnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScyMCcgeT0nMTYnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48L3N2Zz4="),
+    radial-gradient(ellipse 60rem 30rem at 50% 0, color-mix(in srgb, var(--color-surface-active) 28%, transparent), transparent);
+  background-position: left 0 top 12px, top center;
+  background-size: 24px 20px, 100% 100%;
+  background-repeat: repeat-x, no-repeat;
+}
+
+/* Колонны видны только там, где по бокам есть свободное место */
+@media (min-width: 1360px) {
+  .greek-columns::before,
+  .greek-columns::after {
+    content: "";
+    position: absolute;
+    top: 56px;
+    bottom: 0;
+    width: 96px;
+    pointer-events: none;
+    background:
+      url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc5NicgaGVpZ2h0PSc1Nicgc2hhcGUtcmVuZGVyaW5nPSdjcmlzcEVkZ2VzJz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nOTYnIGhlaWdodD0nMTInIGZpbGw9JyM0NTRjNjYnLz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nOTYnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzgnIHk9JzEyJyB3aWR0aD0nODAnIGhlaWdodD0nMTInIGZpbGw9JyMzOTQwNTgnLz48cmVjdCB4PScxMicgeT0nMjQnIHdpZHRoPSc3MicgaGVpZ2h0PSc4JyBmaWxsPScjOGE1NDQ0Jy8+PHJlY3QgeD0nMTYnIHk9JzMyJyB3aWR0aD0nNjQnIGhlaWdodD0nMTInIGZpbGw9JyMzOTQwNTgnLz48cmVjdCB4PScxNicgeT0nNDQnIHdpZHRoPSc2NCcgaGVpZ2h0PScxMicgZmlsbD0nIzJjMzI0NicvPjwvc3ZnPg==") top center / 96px 56px no-repeat,
+      linear-gradient(90deg, #2c3246 0 12px, #1d2231 12px 16px, #2c3246 16px 28px, #1d2231 28px 32px,
+        #272d40 32px 44px, #1d2231 44px 48px, #222738 48px 64px) center 56px / 64px 100% no-repeat;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+  .greek-columns::before { left: max(24px, calc(25% - 18rem - 48px)); }
+  .greek-columns::after { right: max(24px, calc(25% - 18rem - 48px)); }
+}
+
+/* ── Кварцевый фон личного кабинета: макро-текстура друзы ──
+   Только background-image: цвет берётся из bg-surface-deep на элементе.
+   Класс намеренно без префикса bg-: tailwind-merge в cn() иначе принимает его
+   за цвет фона и выкидывает при конфликте с bg-surface-*. */
+.texture-quartz {
+  background-image:
+    /* холодное свечение сверху */
+    radial-gradient(ellipse 55rem 26rem at 22% 0,
+      color-mix(in srgb, var(--color-cool-deep) 20%, transparent), transparent),
+    /* отсветы снизу: страница не должна «выгорать» в плоский цвет к футеру */
+    radial-gradient(ellipse 50rem 36rem at 100% 100%,
+      color-mix(in srgb, var(--color-cool) 11%, transparent), transparent),
+    radial-gradient(ellipse 45rem 30rem at 0 100%,
+      color-mix(in srgb, var(--color-cool-deep) 14%, transparent), transparent),
+    /* пучок кристаллов из верхнего правого угла (приглушён, чтобы не спорить с заголовком) */
+    conic-gradient(from 196deg at 88% -8%,
+      transparent 0 6deg,
+      color-mix(in srgb, var(--color-cool-light) 4%, transparent) 6deg 13deg,
+      transparent 13deg 24deg,
+      color-mix(in srgb, var(--color-cool-soft) 6%, transparent) 24deg 26deg,
+      transparent 26deg 41deg,
+      color-mix(in srgb, var(--color-cool-light) 3.5%, transparent) 41deg 52deg,
+      transparent 52deg 66deg,
+      color-mix(in srgb, var(--color-cool-soft) 5.5%, transparent) 66deg 68deg,
+      transparent 68deg),
+    /* крупные грани: грань + светлое ребро */
+    linear-gradient(118deg,
+      transparent 0 36%,
+      color-mix(in srgb, var(--color-cool-light) 4%, transparent) 36% 61.6%,
+      color-mix(in srgb, var(--color-cool-light) 13%, transparent) 61.6% 62%,
+      transparent 62% 100%),
+    /* мелкие грани под другим углом и шагом, чтобы не читался повтор */
+    linear-gradient(64deg,
+      transparent 0 52%,
+      color-mix(in srgb, var(--color-cool-soft) 3.5%, transparent) 52% 77.7%,
+      color-mix(in srgb, var(--color-cool-soft) 11%, transparent) 77.7% 78%,
+      transparent 78% 100%),
+    /* тончайшие прожилки */
+    repeating-linear-gradient(112deg,
+      color-mix(in srgb, var(--color-highlight) 2.5%, transparent) 0 1px,
+      transparent 1px 9px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 1180px 920px, 640px 760px, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
+  background-position: top, bottom right, top right, 0 0, 210px 140px, 0 0;
+}

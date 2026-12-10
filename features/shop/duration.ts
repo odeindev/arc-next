@@ -1,4 +1,4 @@
-// entities/cart/model/duration.ts
+// features/shop/duration.ts
 
 import { Duration } from "./types";
 

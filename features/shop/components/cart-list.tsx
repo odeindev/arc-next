@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import { ShoppingCart } from "lucide-react";
-import { CartItem } from "@/components/entities/cart/ui/cart-item";
-import { CartItem as CartItemType } from "@/components/store/useCartStore";
-import { useCartCalculations } from "@/components/entities/cart/model/useCartCalculations";
+import { CartItem } from "@/features/shop/components/cart-item";
+import { CartItem as CartItemType } from "@/features/shop/use-cart-store";
+import { useCartCalculations } from "@/features/shop/use-cart-calculations";
 
 interface CartListProps {
   items: CartItemType[];

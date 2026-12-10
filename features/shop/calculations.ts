@@ -1,6 +1,6 @@
-// utils/cart/calculations.ts
+// features/shop/calculations.ts
 
-import { CartItem, durationMultipliers } from "@/components/store/useCartStore";
+import { CartItem, durationMultipliers } from "@/features/shop/use-cart-store";
 
 export const calculateItemSubtotal = (item: CartItem): number => {
   const { price } = item.product;

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { Duration } from "../entities/cart/model/types";
-import { Product } from "../../public/data/products";
+import { Duration } from "./types";
+import { Product } from "./catalog";
 
 export interface CartItem {
   product: Product;

@@ -1,4 +1,4 @@
-// data/products.ts
+// features/shop/catalog.ts
 
 export interface Product {
   id: number;

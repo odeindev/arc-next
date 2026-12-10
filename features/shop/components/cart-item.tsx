@@ -3,9 +3,9 @@
 import React from "react";
 import Image from "next/image";
 import { Trash2 } from "lucide-react";
-import { QuantityInput } from "@/components/shared/quantity-input";
-import { CartItemModel, Duration } from "../model/types";
-import { MAX_QUANTITY } from "../model/duration";
+import { QuantityInput } from "@/features/shop/components/quantity-input";
+import { CartItemModel, Duration } from "../types";
+import { MAX_QUANTITY } from "../duration";
 import { DurationSelect } from "./duration-select";
 
 interface CartItemProps {

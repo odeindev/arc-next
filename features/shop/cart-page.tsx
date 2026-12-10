@@ -1,12 +1,12 @@
-// components/pages/cart-page.tsx
+// features/shop/cart-page.tsx
 import React, { useEffect } from 'react';
 import { cn } from '@/shared/lib/utils';
 import { ContentSection } from '@/shared/ui/content-section';
-import useCartStore from '@/components/store/useCartStore';
-import { useCartCalculations } from '@/components/entities/cart/model/useCartCalculations';
-import CartEmpty from '@/components/widgets/cart/cart-empty';
-import CartList from '@/components/widgets/cart/cart-list';
-import CartSummary from '@/components/widgets/cart/cart-summary';
+import useCartStore from '@/features/shop/use-cart-store';
+import { useCartCalculations } from '@/features/shop/use-cart-calculations';
+import CartEmpty from '@/features/shop/components/cart-empty';
+import CartList from '@/features/shop/components/cart-list';
+import CartSummary from '@/features/shop/components/cart-summary';
 
 interface Props {
   className?: string;

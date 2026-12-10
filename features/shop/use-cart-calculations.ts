@@ -1,8 +1,8 @@
-// hooks/useCartCalculations.ts
+// features/shop/use-cart-calculations.ts
 
 import { useMemo } from 'react';
-import { CartItem } from '@/components/store/useCartStore';
-import { calculateTotalSum, calculateItemSubtotal } from '@/components/entities/cart/lib/calculations';
+import { CartItem } from '@/features/shop/use-cart-store';
+import { calculateTotalSum, calculateItemSubtotal } from '@/features/shop/calculations';
 
 interface UseCartCalculationsReturn {
   total: number;

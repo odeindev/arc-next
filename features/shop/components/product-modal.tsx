@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { Modal } from "@/shared/ui/modal";
 import { Button } from "@/shared/ui/button";
-import { Product } from "@/public/data/products";
+import { Product } from "@/features/shop/catalog";
 
 interface ProductModalProps {
   product: Product | null;

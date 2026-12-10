@@ -2,9 +2,9 @@
 
 import React, { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { DropdownPortal } from "@/components/shared/dropdown-portal";
-import { Duration } from "../model/types";
-import { DURATION_OPTIONS } from "../model/duration";
+import { DropdownPortal } from "@/features/shop/components/dropdown-portal";
+import { Duration } from "../types";
+import { DURATION_OPTIONS } from "../duration";
 
 interface DurationSelectProps {
   value: Duration;

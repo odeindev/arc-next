@@ -1,7 +1,7 @@
 // prisma/seed.ts
 
 import { PrismaClient, ProductType } from "@prisma/client";
-import { products } from "../public/data/products";
+import { products } from "../features/shop/catalog";
 import { hashSync } from "bcryptjs";
 
 const prisma = new PrismaClient();

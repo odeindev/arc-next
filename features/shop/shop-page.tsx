@@ -5,12 +5,12 @@ import { cn } from "@/shared/lib/utils";
 import { LucideIcon } from "lucide-react";
 import { ContentSection } from "@/shared/ui/content-section";
 import { SectionHeader } from "@/shared/ui/section-header";
-import { Product, products } from "../../public/data/products";
-import { ProductCard } from "../entities/product/ui/product-card";
-import { ProductModal } from "../entities/product/ui/product-modal";
+import { Product, products } from "./catalog";
+import { ProductCard } from "./components/product-card";
+import { ProductModal } from "./components/product-modal";
 import { ShoppingCart, Package, Key } from "lucide-react";
 import Link from "next/link";
-import useCartStore from "../store/useCartStore";
+import useCartStore from "./use-cart-store";
 
 interface ShopPageProps {
   className?: string;

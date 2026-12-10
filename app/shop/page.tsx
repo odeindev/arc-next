@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import ShopPage from '@/components/pages/shop-page';
+import ShopPage from '@/features/shop/shop-page';
 
 export default function Page() {
   return <ShopPage />;

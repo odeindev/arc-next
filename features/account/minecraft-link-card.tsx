@@ -133,7 +133,7 @@ export const MinecraftLinkCard: React.FC<MinecraftLinkCardProps> = ({
 
           {/* Код-команда */}
           <div className="flex items-center gap-2">
-            <div className="flex-1 bg-surface-deep rounded-lg px-4 py-3 text-lg tracking-widest text-info-soft border border-line select-all">
+            <div className="flex-1 bg-surface-deep rounded-lg px-4 py-3 text-lg tracking-widest text-cool-soft border border-line select-all">
               /link {code}
             </div>
             <button
@@ -240,7 +240,7 @@ const CodeTimer: React.FC<CodeTimerProps> = ({ durationMs, onExpire }) => {
         <motion.div
           className={cn(
             "h-full rounded-full",
-            progress < 0.2 ? "bg-danger-strong" : "bg-info-strong",
+            progress < 0.2 ? "bg-danger-strong" : "bg-cool",
           )}
           animate={{ width: `${progress * 100}%` }}
           transition={{ duration: 0.9, ease: "linear" }}

@@ -44,7 +44,7 @@ export const FAQItem = React.memo<FAQItemProps>(function FAQItem({
         </span>
         <ChevronDown
           className={cn(
-            'flex-shrink-0 w-5 h-5 text-primary transition-transform duration-300',
+            'flex-shrink-0 w-5 h-5 text-fg-muted transition-transform duration-300',
             isOpen && 'rotate-180',
           )}
         />

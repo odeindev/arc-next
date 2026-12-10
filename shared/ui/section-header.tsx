@@ -20,11 +20,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 }) => {
   return (
     <div className={cn(
-      "bg-surface-raised p-6 rounded-xl mb-6 border-l-4 border-primary shadow-lg shadow-primary-hover/5",
+      "bg-surface-raised p-6 rounded-xl mb-6 border-l-4 border-line-strong shadow-lg",
       className
     )}>
       <h2 className="text-2xl text-fg font-bold flex items-center mb-4">
-        <Icon className="mr-3 text-primary" size={28} />
+        <Icon className="mr-3 text-fg-muted" size={28} />
         {title}
       </h2>
       

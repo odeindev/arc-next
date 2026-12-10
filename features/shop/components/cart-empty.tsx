@@ -19,14 +19,14 @@ const CartEmpty: React.FC<CartEmptyProps> = ({ suggestions, onAddToCart }) => (
       {/* то же янтарное свечение, что у сундука на главной */}
       <div className="relative mb-6 flex h-28 w-28 items-center justify-center">
         <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-primary)_28%,transparent)_0%,transparent_70%)]" />
-        <ShoppingCart size={56} className="relative text-primary" />
+        <ShoppingCart size={56} className="relative text-fg-muted" />
       </div>
       <h2 className="mb-3 text-3xl font-bold text-fg">Корзина пока пуста</h2>
       <p className="mb-8 max-w-md text-fg-secondary">
         Выберите привилегии или ключи в магазине — они появятся здесь, и можно будет оформить заказ.
       </p>
       <Link href="/shop">
-        <Button color="amber" variant="primary" text="Перейти в магазин" className="w-64 py-3" />
+        <Button variant="primary" text="Перейти в магазин" className="w-64 py-3" />
       </Link>
     </div>
 

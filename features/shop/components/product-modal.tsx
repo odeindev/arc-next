@@ -93,14 +93,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       <div className="flex justify-around mt-6 items-center">
         {isInCart ? (
           <Button
-            color="red"
             text="Убрать из корзины"
             className="w-2/3"
             onClick={onRemoveFromCart}
           />
         ) : (
           <Button
-            color="amber"
             variant="primary"
             text="Добавить в корзину"
             className="w-2/3"

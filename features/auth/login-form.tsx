@@ -47,7 +47,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           <button
             type="button"
             onClick={onForgotPassword}
-            className="text-sm font-semibold text-link-alt hover:text-fg-muted"
+            className="text-sm font-semibold text-cool-soft hover:text-fg-muted"
           >
             Забыли пароль?
           </button>
@@ -76,7 +76,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
       <div className="flex justify-around">
         <Button
-          color="green"
+          variant="primary"
           text="Войти в аккаунт"
           disabled={isLoading}
         />

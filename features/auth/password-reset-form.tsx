@@ -49,7 +49,7 @@ export const PasswordResetForm: React.FC<PasswordResetFormProps> = ({
 
       <div className="flex justify-around">
         <Button
-          color="green"
+          variant="primary"
           text={isLoading ? "Отправка..." : "Восстановить пароль"}
           disabled={isLoading}
         />

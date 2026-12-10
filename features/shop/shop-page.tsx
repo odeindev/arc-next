@@ -47,12 +47,12 @@ export const ShopPage: React.FC<ShopPageProps> = ({ className }) => {
         <Link
           href="/cart"
           aria-label="Корзина"
-          className="fixed right-4 top-24 z-50 flex items-center gap-2 rounded-full border border-line bg-surface-raised/90 px-4 py-2.5 shadow-lg backdrop-blur-sm transition-colors hover:border-primary/50"
+          className="fixed right-4 top-24 z-50 flex items-center gap-2 rounded-full border border-line bg-surface-raised/90 px-4 py-2.5 shadow-lg backdrop-blur-sm transition-colors hover:border-line-strong"
         >
-          <ShoppingCart className="text-primary" size={20} />
+          <ShoppingCart className="text-fg-secondary" size={20} />
           <span className="hidden text-sm font-medium text-fg-soft sm:inline">Корзина</span>
           {cartItemsCount > 0 && (
-            <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground">
+            <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-fg px-1.5 text-xs font-bold text-fg-inverse">
               {cartItemsCount}
             </span>
           )}

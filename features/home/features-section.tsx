@@ -23,7 +23,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = memo(({ className
               className="text-fg font-bold text-3xl md:text-4xl relative inline-block pb-4"
             >
               Что делает наш сервер особенным?
-              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/3 h-1 bg-primary rounded-full"></span>
+              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/3 h-1 bg-line-strong rounded-full"></span>
             </h2>
           </div>
           
@@ -38,7 +38,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = memo(({ className
           </div>
         </div>
         {/* Декоративная линия */}
-        <div className="m-auto h-0.5 w-4/5 bg-gradient-to-r from-spectrum-light via-info to-spectrum-deep rounded-full"></div>
+        <div className="m-auto h-0.5 w-4/5 bg-gradient-to-r from-cool-light via-cool to-cool-deep rounded-full"></div>
         <BonusSection />
       </div>
     </section>

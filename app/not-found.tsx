@@ -5,7 +5,6 @@ export const NotFoundPage = () => (
     code="404"
     title="Ой! Мы не нашли такой страницы."
     description="Возможно, она была перемещена или удалена."
-    buttonColor="purple"
     backgroundGradient="from-surface-deep via-surface to-surface-deep"
     decorationColors={{
       primary: 'bg-alt-deep',

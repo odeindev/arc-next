@@ -124,10 +124,10 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
               href={link.href}
               className={cn(
                 "text-fg text-base font-bold relative transition-colors duration-300",
-                "after:absolute after:bottom-[-2px] after:h-[2px] after:bg-link",
-                "after:transition-all after:duration-300 hover:text-link-soft",
+                "after:absolute after:bottom-[-2px] after:h-[2px] after:bg-cool",
+                "after:transition-all after:duration-300 hover:text-cool-light",
                 isActive
-                  ? "after:w-full after:left-0 text-link-hover"
+                  ? "after:w-full after:left-0 text-cool-soft"
                   : "after:w-0 after:right-0 hover:after:w-full hover:after:left-0",
               )}
             >
@@ -154,13 +154,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
           )}
         >
           <Button
-            color="turquoise"
             text="Профиль"
             className={buttonClassName}
             onClick={handleOpenProfile}
           />
           <Button
-            color="red"
+            variant="danger"
             text="Выйти"
             className={buttonClassName}
             onClick={handleSignOut}
@@ -177,22 +176,14 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
         )}
       >
         <Button
-          color="blue"
           text="Войти"
-          className={cn(
-            buttonClassName,
-            "transition-all duration-300 hover:shadow-lg hover:shadow-info-strong/20 hover:scale-105",
-          )}
+          className={buttonClassName}
           onClick={handleOpenLogin}
         />
         <Button
-          color="amber"
           variant="primary"
           text="Регистрация"
-          className={cn(
-            buttonClassName,
-            "transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:scale-105",
-          )}
+          className={buttonClassName}
           onClick={handleOpenRegister}
         />
       </div>
@@ -223,7 +214,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                   className="transition-all duration-500 ease-in-out group-hover:rotate-12 group-hover:scale-110"
                 />
               </div>
-              <h1 className="font-[Chakra_Petch] text-fg font-semibold text-xl hidden sm:block transition-all duration-300 group-hover:text-link-hover">
+              <h1 className="font-[Chakra_Petch] text-fg font-semibold text-xl hidden sm:block transition-all duration-300 group-hover:text-cool-soft">
                 Arc Craft
               </h1>
             </Link>

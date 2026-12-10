@@ -89,7 +89,7 @@ export const VerificationForm: React.FC<VerificationFormProps> = ({
 
       <div className="flex justify-around">
         <Button
-          color="blue"
+          variant="primary"
           text={isLoading ? "Проверка..." : "Подтвердить"}
           disabled={isLoading}
         />

@@ -11,99 +11,71 @@
 
    Чтобы сменить палитру — правим значения здесь. Чтобы добавить светлую
    тему — переопределяем те же токены в селекторе (напр. .light { ... }).
-   Значения ссылаются на палитру Tailwind (var(--color-slate-800) и т.д.),
-   поэтому текущий вид интерфейса сохранён один в один.
+   Нейтрали и акценты — собственные значения с индиговым оттенком.
    ========================================================================== */
 @theme {
   /* ── Фон и поверхности (от самой тёмной к самой светлой) ── */
-  --color-page: var(--color-black);              /* фон <body> */
-  --color-surface-deep: var(--color-slate-900);  /* утопленные блоки, инпуты-коды */
-  --color-surface: var(--color-slate-800);       /* основной фон секций и карточек */
-  --color-surface-raised: var(--color-slate-700);/* приподнятые блоки внутри секций */
-  --color-surface-hover: var(--color-slate-600); /* hover/градиенты поверх raised */
-  --color-surface-active: var(--color-slate-500);/* сильный hover/active */
+  --color-page: #090b12;              /* фон <body> */
+  --color-surface-deep: #0f121c;  /* утопленные блоки, инпуты-коды */
+  --color-surface: #161a27;       /* основной фон секций и карточек */
+  --color-surface-raised: #202536;/* приподнятые блоки внутри секций */
+  --color-surface-hover: #2b3146; /* hover/градиенты поверх raised */
+  --color-surface-active: #4a5270;/* сильный hover/active */
   --color-scrim: var(--color-black);             /* затемнение под модалками, оверлеи на фото */
   --color-highlight: var(--color-white);         /* светлые полупрозрачные подсветки (bg-highlight/10) */
 
   /* ── Текст ── */
-  --color-fg: var(--color-white);                /* основной текст и заголовки */
-  --color-fg-soft: var(--color-slate-200);       /* подзаголовки, крупный второстепенный текст */
-  --color-fg-secondary: var(--color-slate-300);  /* обычный второстепенный текст */
-  --color-fg-muted: color-mix(in oklab, var(--color-slate-400), var(--color-slate-300) 35%); /* подписи, иконки (≥4.5:1 на surface-raised) */
-  --color-fg-subtle: var(--color-slate-400);     /* третичный текст (slate-500 давал 2.2–3.1:1 — ниже нормы) */
-  --color-fg-inverse: var(--color-slate-900);    /* текст на светлых/акцентных заливках */
+  --color-fg: #f4f3f7;                /* основной текст и заголовки */
+  --color-fg-soft: #dfe0ea;       /* подзаголовки, крупный второстепенный текст */
+  --color-fg-secondary: #c3c6d6;  /* обычный второстепенный текст */
+  --color-fg-muted: #a8acc1; /* подписи, иконки (≥4.5:1 на surface-raised) */
+  --color-fg-subtle: #969bb2;     /* третичный текст (slate-500 давал 2.2–3.1:1 — ниже нормы) */
+  --color-fg-inverse: #10131d;    /* текст на светлых/акцентных заливках */
 
   /* ── Границы ── */
-  --color-line-subtle: var(--color-slate-700);
-  --color-line: var(--color-slate-600);
-  --color-line-strong: var(--color-slate-500);
+  --color-line-subtle: #282e42;
+  --color-line: #363d56;
+  --color-line-strong: #5b6485;
 
   /* ── Основной акцент бренда (янтарь) ── */
-  --color-primary: var(--color-amber-400);
-  --color-primary-soft: var(--color-amber-300);
-  --color-primary-hover: var(--color-amber-500);
-  --color-primary-deep: var(--color-amber-600);
-  --color-primary-foreground: var(--color-slate-900);
+  --color-primary: #ffb82e;
+  --color-primary-soft: #ffce70;
+  --color-primary-hover: #eda012;
+  --color-primary-deep: #cf8508;
+  --color-primary-foreground: #1c1405;
 
-  /* ── Информационный / интерактивный (синий) ── */
-  --color-info-soft: var(--color-blue-300);
-  --color-info: var(--color-blue-400);
-  --color-info-strong: var(--color-blue-500);
-  --color-info-deep: var(--color-blue-600);
+  /* ── Единственный холодный акцент: навигация, ссылки, информация ── */
+  --color-cool-light: #b8edee;
+  --color-cool-soft: #84dee2;
+  --color-cool: #4cccd4;
+  --color-cool-deep: #1f98a6;
 
   /* ── Статусы ── */
-  --color-success: var(--color-green-400);
-  --color-success-strong: var(--color-green-500);
-  --color-danger: var(--color-red-400);
-  --color-danger-strong: var(--color-red-500);
-  --color-danger-deep: var(--color-red-700);
+  --color-success: #5fd08a;
+  --color-success-strong: #34b569;
+  --color-danger: #ff7b72;
+  --color-danger-strong: #e5534b;
+  --color-danger-deep: #a8322d;
   --color-warning: var(--color-orange-400);
   --color-warning-strong: var(--color-orange-500);
   --color-warning-deep: var(--color-orange-700);
 
-  /* ── Навигация и ссылки (бирюзовый, шапка/футер) ── */
-  --color-link-soft: var(--color-teal-200);
-  --color-link-hover: var(--color-teal-300);
-  --color-link: var(--color-teal-400);
-  --color-link-strong: var(--color-teal-500);
-  --color-link-alt: var(--color-indigo-300);     /* ссылки в формах авторизации */
-
   /* ── Поля ввода ── */
   --color-field: var(--color-amber-50);
   --color-field-fg: var(--color-gray-900);
-  --color-focus: var(--color-indigo-600);        /* кольцо фокуса в полях */
+  --color-focus: #1f98a6;        /* кольцо фокуса в полях */
 
   /* ── Декоративные градиенты ── */
-  --color-spectrum-light: var(--color-cyan-200); /* градиент заголовков hero/features */
-  --color-spectrum-soft: var(--color-cyan-300);
-  --color-spectrum: var(--color-cyan-400);
-  --color-spectrum-deep: var(--color-cyan-600);
   --color-alt: var(--color-purple-500);          /* страница 404 */
   --color-alt-deep: var(--color-purple-700);
   --color-alt-2: var(--color-indigo-500);
   --color-alt-2-deep: var(--color-indigo-600);
   --color-glow: #ffdc00;                         /* золотое свечение иконок/кнопок */
 
-  /* ── Цветные кнопки (shared/ui/button.tsx): основной и тёмный тон ── */
-  --color-btn-green: var(--color-green-500);
-  --color-btn-green-deep: var(--color-green-700);
-  --color-btn-blue: var(--color-blue-500);
-  --color-btn-blue-deep: var(--color-blue-600);
-  --color-btn-orange: var(--color-orange-500);
-  --color-btn-orange-deep: var(--color-orange-600);
-  --color-btn-amber: var(--color-yellow-500);
-  --color-btn-amber-deep: var(--color-yellow-600);
-  --color-btn-purple: var(--color-purple-500);
-  --color-btn-purple-deep: var(--color-purple-600);
-  --color-btn-turquoise: #2da4aa;
-  --color-btn-turquoise-deep: #248388;
-  --color-btn-red: var(--color-red-500);
-  --color-btn-red-deep: var(--color-red-600);
-
   /* ── Скроллбар ── */
-  --color-scroll-track: #1c1c1c;
-  --color-scroll-thumb: #4a90e2;
-  --color-scroll-thumb-hover: #357abd;
+  --color-scroll-track: #0f121c;
+  --color-scroll-thumb: #363d56;
+  --color-scroll-thumb-hover: #5b6485;
 
   /* ── Алиасы для shadcn/ui: новые компоненты shadcn заработают сразу ── */
   --color-background: var(--color-page);

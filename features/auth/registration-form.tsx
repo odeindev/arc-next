@@ -93,7 +93,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       )}
 
       <div className="flex justify-around">
-        <Button color="blue" text="Зарегистрироваться" disabled={isLoading} />
+        <Button variant="primary" text="Зарегистрироваться" disabled={isLoading} />
       </div>
     </form>
   );

@@ -9,7 +9,6 @@ interface ErrorSectionProps {
   code: string;
   title: string;
   description: string;
-  buttonColor?: 'orange' | 'purple' | 'amber';
   className?: string;
   backgroundGradient?: string;
   decorationGradient?: string;
@@ -23,7 +22,6 @@ export const ErrorSection: React.FC<ErrorSectionProps> = ({
   code,
   title,
   description,
-  buttonColor = 'orange',
   className,
   backgroundGradient = 'from-surface-deep via-surface to-surface-deep',
   decorationGradient = 'from-danger-strong to-danger-deep',
@@ -57,10 +55,10 @@ export const ErrorSection: React.FC<ErrorSectionProps> = ({
             {description}
           </p>
           <Link href="/">
-            <Button 
-              color={buttonColor}
+            <Button
+              variant="primary"
               text='Вернуться на главную' 
-              className='w-64 h-12 hover:shadow-lg transition-all transform hover:scale-105 shadow-lg' 
+              className='w-64 h-12'
             />
           </Link>
         </div>

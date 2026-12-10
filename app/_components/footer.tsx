@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
                   className="transition-all duration-500 group-hover:rotate-12 group-hover:scale-110"
                 />
               </div>
-              <span className="font-[Chakra_Petch] text-fg font-semibold text-xl md:text-2xl transition-all duration-300 group-hover:text-link">
+              <span className="font-[Chakra_Petch] text-fg font-semibold text-xl md:text-2xl transition-all duration-300 group-hover:text-cool">
                 Arc Craft
               </span>
             </Link>
@@ -39,14 +39,14 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
               <li key={index}>
                 <Link
                   href={link.href}
-                  className="text-fg-soft font-medium text-sm md:text-base relative group flex items-center gap-2 transition-all duration-300 hover:text-link"
+                  className="text-fg-soft font-medium text-sm md:text-base relative group flex items-center gap-2 transition-all duration-300 hover:text-cool"
                 >
                   {link.icon && (
-                    <span className="text-link-strong group-hover:scale-110 transition-transform duration-300">
+                    <span className="text-cool-deep group-hover:scale-110 transition-transform duration-300">
                       {link.icon}
                     </span>
                   )}
-                  <span className="relative after:absolute after:right-0 after:bottom-[-2px] after:w-0 after:h-[2px] after:bg-link-strong after:transition-[width,left] after:duration-500 group-hover:after:w-full group-hover:after:left-0">
+                  <span className="relative after:absolute after:right-0 after:bottom-[-2px] after:w-0 after:h-[2px] after:bg-cool-deep after:transition-[width,left] after:duration-500 group-hover:after:w-full group-hover:after:left-0">
                     {link.label}
                   </span>
                 </Link>
@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
 
         {/* Стилизованный разделитель */}
         <div className="relative h-px w-full my-10">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-link-strong/30 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cool-deep/30 to-transparent"></div>
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-4">
@@ -65,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
             © {new Date().getFullYear()}
             <Link
               href="/"
-              className="inline-block ml-1 text-fg font-medium hover:text-link transition-colors duration-300"
+              className="inline-block ml-1 text-fg font-medium hover:text-cool transition-colors duration-300"
             >
               Arc Craft™.
             </Link>
@@ -77,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
               <span className="transition-colors duration-300 group-hover:text-fg">
                 Присоединяйтесь!
               </span>
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-link transition-all duration-500 group-hover:w-full"></span>
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-cool transition-all duration-500 group-hover:w-full"></span>
             </span>
           </p>
         </div>

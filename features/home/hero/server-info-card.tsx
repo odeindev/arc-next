@@ -40,28 +40,28 @@ export const ServerInfoCard = ({ serverVersion, serverIp, onCopy, copied }: Serv
     >
       {/* Декоративные элементы фона */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-info-strong/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-info-deep/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-cool/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-cool-deep/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
       </div>
 
       {/* Информация о версии */}
       <div className="relative flex items-center justify-center gap-4 mb-6">
         <div
           className={cn(
-            'border border-info-strong/50 rounded-full',
-            'bg-gradient-to-br from-info-deep/30 to-info-deep/30',
-            'p-2.5 shadow-lg shadow-info-deep/20',
+            'border border-cool/50 rounded-full',
+            'bg-gradient-to-br from-cool-deep/30 to-cool-deep/30',
+            'p-2.5 shadow-lg shadow-cool-deep/20',
             UI_CONFIG.ANIMATION.PULSE_DURATION
           )}
           aria-hidden="true"
         >
-          <Server className="text-info" size={22} />
+          <Server className="text-cool" size={22} />
         </div>
         <span className="font-bold text-fg text-lg">
           Версия сервера:{' '}
-          <span className="text-info relative">
+          <span className="text-cool relative">
             {serverVersion}
-            <span className="absolute bottom-0.5 left-0 w-full h-px bg-gradient-to-r from-transparent via-info/50 to-transparent" />
+            <span className="absolute bottom-0.5 left-0 w-full h-px bg-gradient-to-r from-transparent via-cool/50 to-transparent" />
           </span>
         </span>
       </div>
@@ -76,7 +76,7 @@ export const ServerInfoCard = ({ serverVersion, serverIp, onCopy, copied }: Serv
             'relative flex items-center justify-center gap-3 w-full',
             'cursor-pointer p-3 rounded-lg group',
             'transition-all duration-300 overflow-hidden',
-            'focus:outline-none focus:ring-2 focus:ring-info-strong/50'
+            'focus:outline-none focus:ring-2 focus:ring-cool/50'
           )}
           onClick={handleCopy}
           aria-label={copied ? 'IP адрес скопирован' : 'Скопировать IP адрес'}
@@ -86,9 +86,9 @@ export const ServerInfoCard = ({ serverVersion, serverIp, onCopy, copied }: Serv
           <div
             className={cn(
               'absolute inset-0',
-              'bg-gradient-to-r from-info-strong/10 to-info-deep/10',
-              'group-hover:from-info-strong/30 group-hover:to-info-deep/30',
-              'border border-info-strong/30 rounded-lg',
+              'bg-gradient-to-r from-cool/10 to-cool-deep/10',
+              'group-hover:from-cool/30 group-hover:to-cool-deep/30',
+              'border border-cool/30 rounded-lg',
               'transition-all duration-300'
             )}
           >
@@ -96,7 +96,7 @@ export const ServerInfoCard = ({ serverVersion, serverIp, onCopy, copied }: Serv
               className={cn(
                 'absolute inset-0 opacity-0 group-hover:opacity-100',
                 'transition-opacity duration-300 rounded-lg',
-                'bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-info-strong)_30%,transparent)_0%,transparent_70%)]',
+                'bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-cool)_30%,transparent)_0%,transparent_70%)]',
                 '[transform-origin:center] group-hover:scale-150'
               )}
             />
@@ -105,8 +105,8 @@ export const ServerInfoCard = ({ serverVersion, serverIp, onCopy, copied }: Serv
           <span className="font-semibold text-fg text-lg relative z-10">IP:</span>
           <span
             className={cn(
-              'font-bold text-info mr-2 text-lg tracking-wide relative z-10',
-              'group-hover:text-info-soft transition-colors duration-300'
+              'font-bold text-cool mr-2 text-lg tracking-wide relative z-10',
+              'group-hover:text-cool-soft transition-colors duration-300'
             )}
           >
             {serverIp}
@@ -123,7 +123,7 @@ export const ServerInfoCard = ({ serverVersion, serverIp, onCopy, copied }: Serv
             ) : (
               <Copy
                 size={20}
-                className="text-fg-muted group-hover:text-info transition-colors duration-300"
+                className="text-fg-muted group-hover:text-cool transition-colors duration-300"
               />
             )}
           </div>
@@ -132,7 +132,7 @@ export const ServerInfoCard = ({ serverVersion, serverIp, onCopy, copied }: Serv
 
       {/* Декоративная нижняя линия */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-info-strong/40 to-transparent"
+        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cool/40 to-transparent"
         aria-hidden="true"
       />
     </div>

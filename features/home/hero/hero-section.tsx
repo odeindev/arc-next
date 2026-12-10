@@ -185,11 +185,11 @@ export const HeroSection = ({
               </h1>
               <div className="relative inline-block">
                 <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-4 text-fg font-chakra-petch">
-                  <span className="bg-gradient-to-r from-spectrum-soft via-info to-spectrum text-transparent bg-clip-text">
+                  <span className="bg-gradient-to-r from-cool-soft via-cool to-cool text-transparent bg-clip-text">
                     ARC CRAFT
                   </span>
                 </h1>
-                <div className="h-1 w-full bg-gradient-to-r from-spectrum-light via-info to-spectrum-deep rounded-full"></div>
+                <div className="h-1 w-full bg-gradient-to-r from-cool-light via-cool to-cool-deep rounded-full"></div>
               </div>
             </div>
 
@@ -212,7 +212,7 @@ export const HeroSection = ({
                   className={cn(
                     "w-2 h-2 rounded-full transition-all duration-300",
                     carouselState.currentImageIndex === image.id 
-                      ? "bg-spectrum w-6" 
+                      ? "bg-cool w-6" 
                       : "bg-surface-active/50 hover:bg-surface-active/70"
                   )}
                   onClick={() => handleSlideChange(image.id)}

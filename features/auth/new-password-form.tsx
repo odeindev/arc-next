@@ -39,7 +39,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
           </p>
           <div className="flex justify-around">
             <Button
-              color="green"
+              variant="primary"
               text="Запросить новую ссылку"
               onClick={() => router.push("/?auth=reset")}
             />
@@ -105,7 +105,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
 
           <div className="flex justify-around">
             <Button
-              color="green"
+              variant="primary"
               text={isLoading ? "Сохранение..." : "Сохранить пароль"}
               disabled={isLoading}
             />
@@ -120,7 +120,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
           </p>
           <div className="flex justify-around">
             <Button
-              color="green"
+              variant="primary"
               text="Войти"
               onClick={() => router.push("/?auth=login")}
             />

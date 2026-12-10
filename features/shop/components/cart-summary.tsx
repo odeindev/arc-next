@@ -36,11 +36,10 @@ const CartSummary: React.FC<CartSummaryProps> = ({ total, onClearCart }) => {
           </div>
         </div>
         <Button
-          color="amber"
           variant="primary"
           text="Оформить заказ"
           icon={<PackageCheck className="" />}
-          className="w-full md:w-64 group relative overflow-hidden shadow-lg shadow-primary/10"
+          className="w-full md:w-64"
         />
       </div>
     </div>

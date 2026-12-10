@@ -33,7 +33,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   >
     {isInCart && (
       <span
-        className="absolute right-3 top-3 rounded-full bg-primary p-1 text-primary-foreground"
+        className="absolute right-3 top-3 rounded-full bg-fg p-1 text-fg-inverse"
         aria-label="В корзине"
       >
         <Check size={14} strokeWidth={3} />
@@ -59,7 +59,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="flex gap-2">
         {onOpenModal && (
           <Button
-            color="blue"
             className="flex flex-1 items-center justify-center gap-1 py-1 text-sm font-medium"
             onClick={() => onOpenModal(product)}
             icon={<Info size={16} />}
@@ -68,17 +67,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         )}
         {isInCart ? (
           <Button
-            color="red"
-            className="flex-1 rounded-lg py-1 text-sm font-medium"
+            className="flex-1 py-1 text-sm font-medium"
             onClick={onRemoveFromCart}
             icon={<MinusCircle size={16} />}
             text="Убрать"
           />
         ) : (
           <Button
-            color="amber"
             variant="primary"
-            className="flex-1 rounded-lg py-1 text-sm"
+            className="flex-1 py-1 text-sm"
             onClick={onAddToCart}
             icon={<PlusCircle size={16} />}
             text="В корзину"

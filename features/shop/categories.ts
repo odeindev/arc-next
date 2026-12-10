@@ -23,7 +23,7 @@ export const categories: ProductCategory[] = [
     description: 'Дополнительные возможности и преимущества на сервере',
     badge: 'Привилегия',
     icon: Package,
-    dotClass: 'bg-primary',
+    dotClass: 'bg-fg-subtle',
   },
   {
     type: 'key',
@@ -31,7 +31,7 @@ export const categories: ProductCategory[] = [
     description: 'Уникальные предметы и ресурсы из кейсов',
     badge: 'Ключ',
     icon: Key,
-    dotClass: 'bg-info',
+    dotClass: 'bg-fg-subtle',
   },
 ];
 

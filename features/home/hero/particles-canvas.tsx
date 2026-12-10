@@ -23,8 +23,8 @@ interface Particle {
   vy: number;
 }
 
-// Цвет берётся из токена --color-spectrum-soft (app/globals.css); hex — запасной вариант
-const PARTICLE_COLOR_TOKEN = '--color-spectrum-soft';
+// Цвет берётся из токена --color-cool-soft (app/globals.css); hex — запасной вариант
+const PARTICLE_COLOR_TOKEN = '--color-cool-soft';
 const PARTICLE_COLOR_FALLBACK = '#67e8f9';
 
 const readParticleColor = () =>

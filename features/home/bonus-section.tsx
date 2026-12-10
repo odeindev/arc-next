@@ -85,10 +85,9 @@ export const BonusSection: React.FC = () => {
 
             <div className="pt-6">
               <Button
-                color="amber"
                 variant="primary"
                 text="Получить бонусы"
-                className="w-full sm:w-auto px-8 py-3 text-lg transition-transform duration-300 hover:scale-105 hover:shadow-[0_0_15px_color-mix(in_srgb,var(--color-glow)_40%,transparent)] active:bg-page"
+                className="w-full sm:w-auto px-8 py-3 text-lg"
                 aria-label="Получить игровые бонусы"
               />
             </div>

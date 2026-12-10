@@ -4,7 +4,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/shared/ui";
+import { Button } from "@/shared/ui/button";
 import { useNewPasswordForm } from "./use-new-password-form";
 
 interface NewPasswordFormProps {

@@ -3,7 +3,7 @@
 'use client';
 
 import React from 'react';
-import { Button } from '@/components/shared/ui';
+import { Button } from '@/shared/ui/button';
 import { usePasswordResetForm } from './use-password-reset-form';
 
 interface PasswordResetFormProps {

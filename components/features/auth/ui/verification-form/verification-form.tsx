@@ -3,7 +3,7 @@
 "use client";
 
 import React from "react";
-import { Button } from "@/components/shared/ui";
+import { Button } from "@/shared/ui/button";
 import { authApi } from "../../api/auth-api";
 import { useVerificationForm } from "./use-verification-form";
 

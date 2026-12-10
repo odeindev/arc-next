@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Button } from "@/components/shared/ui";
+import { Button } from "@/shared/ui/button";
 import { Product } from "@/public/data/products";
 import { ShoppingCart, MinusCircle, PlusCircle, Info } from "lucide-react";
 

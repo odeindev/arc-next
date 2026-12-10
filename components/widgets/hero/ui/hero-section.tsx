@@ -3,7 +3,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { cn } from '@/components/shared/lib/utils';
+import { cn } from '@/shared/lib/utils';
 import { HeroProps, CarouselState } from '@/components/widgets/hero/model/types';
 import { ImageCarousel } from '@/components/widgets/hero/ui/image-carousel';
 import { ParticlesCanvas } from '@/components/widgets/hero/ui/particles-canvas';

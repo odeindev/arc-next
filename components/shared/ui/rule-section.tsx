@@ -1,6 +1,6 @@
 // components/shared/ui/rule-section.tsx
 import React from 'react';
-import { cn } from '@/components/shared/lib/utils';
+import { cn } from '@/shared/lib/utils';
 import dynamic from 'next/dynamic';
 
 // Динамический импорт RuleItem для разделения кода

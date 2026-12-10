@@ -1,9 +1,9 @@
-// @app/components/shared/ui/section-header.tsx
+// shared/ui/section-header.tsx
 'use client'
 
 import React from 'react';
 import { LucideIcon } from 'lucide-react';
-import { cn } from '@/components/shared/lib/utils';
+import { cn } from '@/shared/lib/utils';
 
 interface SectionHeaderProps {
   title: string;

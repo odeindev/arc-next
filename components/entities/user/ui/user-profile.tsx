@@ -1,7 +1,7 @@
 // @/components/account/UserProfile.tsx
 import React, { useState, useEffect } from "react";
-import { cn } from "@/components/shared/lib/utils";
-import { Button } from "@/components/shared/ui/button";
+import { cn } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/button";
 import Image from "next/image";
 import {
   UserCircle,

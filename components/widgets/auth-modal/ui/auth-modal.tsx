@@ -4,7 +4,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { Modal } from "@/components/shared";
+import { Modal } from "@/shared/ui/modal";
 import {
   LoginForm,
   RegistrationForm,

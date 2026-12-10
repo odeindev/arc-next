@@ -6,7 +6,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link2, Copy, Check, RefreshCw, Unlink } from "lucide-react";
-import { cn } from "@/components/shared/lib/utils";
+import { cn } from "@/shared/lib/utils";
 
 interface MinecraftLinkCardProps {
   /** Уже привязанный никнейм, если есть */

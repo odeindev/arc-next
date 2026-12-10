@@ -2,12 +2,15 @@
 'use client'
 
 import React, { useState, useRef, useMemo, useEffect } from 'react';
-import { cn } from '@/components/shared/lib/utils';
+import { cn } from '@/shared/lib/utils';
 import { HelpCircle } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { ContentSection, SearchField, SectionHeader, ScrollTopButton } from '../../components/shared/ui/';
-import { useScrollToTop } from '../../components/hooks/useScroll';
-import { useDebounce } from '../../components/hooks/useDebounce';
+import { ContentSection } from '../../shared/ui/content-section';
+import { SearchField } from '../shared/ui/search-field';
+import { SectionHeader } from '../../shared/ui/section-header';
+import { ScrollTopButton } from '../shared/ui/scroll-top-button';
+import { useScrollToTop } from '../hooks/useScroll';
+import { useDebounce } from '../hooks/useDebounce';
 
 // Динамический импорт компонента FAQItem для разделения кода
 const FAQItem = dynamic(() => import('../shared/ui/faq-item'), {

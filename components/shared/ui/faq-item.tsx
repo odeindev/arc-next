@@ -1,7 +1,7 @@
 // @components/shared/ui/faq-item.tsx
 import React, { useRef, useMemo } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { cn } from '@/components/shared/lib/utils';
+import { cn } from '@/shared/lib/utils';
 
 interface FAQItemProps {
   question: string;

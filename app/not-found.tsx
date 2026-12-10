@@ -1,4 +1,4 @@
-import ErrorPage from '../components/shared/error-section';
+import ErrorPage from '../shared/ui/error-section';
 
 export const NotFoundPage = () => (
   <ErrorPage 

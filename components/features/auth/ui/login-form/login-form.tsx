@@ -3,7 +3,7 @@
 'use client';
 
 import React from 'react';
-import { Button } from '@/components/shared/ui';
+import { Button } from '@/shared/ui/button';
 import { useLoginForm } from './use-login-form';
 
 interface LoginFormProps {

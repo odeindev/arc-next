@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { Modal } from "@/components/shared/";
-import { Button } from "@/components/shared/ui";
+import { Modal } from "@/shared/ui/modal";
+import { Button } from "@/shared/ui/button";
 import { Product } from "@/public/data/products";
 
 interface ProductModalProps {

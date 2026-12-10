@@ -5,7 +5,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/shared/ui/button";
 
 const BONUS_ITEMS = [
   "Набор из 10 ключей для всех 4 типов сундуков",

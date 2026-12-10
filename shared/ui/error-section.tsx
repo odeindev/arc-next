@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { cn } from '@/components/shared/lib/utils';
-import { Button } from '@/components/shared/ui';
+import { cn } from '@/shared/lib/utils';
+import { Button } from '@/shared/ui/button';
 import Link from 'next/link';
 
 interface ErrorSectionProps {

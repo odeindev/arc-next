@@ -4,7 +4,7 @@
 
 import { memo } from 'react';
 import Image from 'next/image';
-import { cn } from '@/components/shared/lib/utils';
+import { cn } from '@/shared/lib/utils';
 import { CarouselState } from '../model/types';
 import { getImagePath, getImageAlt } from '../model/constants';
 

@@ -1,7 +1,7 @@
 // components/pages/cart-page.tsx
 import React, { useEffect } from 'react';
-import { cn } from '@/components/shared/lib/utils';
-import { ContentSection } from '@/components/shared/ui';
+import { cn } from '@/shared/lib/utils';
+import { ContentSection } from '@/shared/ui/content-section';
 import useCartStore from '@/components/store/useCartStore';
 import { useCartCalculations } from '@/components/entities/cart/model/useCartCalculations';
 import CartEmpty from '@/components/widgets/cart/cart-empty';

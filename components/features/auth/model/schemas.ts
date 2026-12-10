@@ -2,7 +2,7 @@
 // features/auth/model/schemas.ts
 // ============================================
 import { z } from "zod";
-import { normalizeEmail } from "@/components/shared/lib/utils";
+import { normalizeEmail } from "@/shared/lib/utils";
 
 // bcrypt учитывает только первые 72 байта пароля — длиннее смысла нет
 const PASSWORD_MAX_LENGTH = 72;

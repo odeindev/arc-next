@@ -2,15 +2,18 @@
 'use client'
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { cn } from '@/components/shared/lib/utils';
+import { cn } from '@/shared/lib/utils';
 import { AlertTriangle } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { ContentSection, SearchField, SectionHeader, ScrollTopButton } from '../../components/shared/ui/';
-import { useScrollToTop, useActiveSection } from '../../components/hooks/useScroll';
-import { useDebounce } from '../../components/hooks/useDebounce';
+import { ContentSection } from '../../shared/ui/content-section';
+import { SearchField } from '../shared/ui/search-field';
+import { SectionHeader } from '../../shared/ui/section-header';
+import { ScrollTopButton } from '../shared/ui/scroll-top-button';
+import { useScrollToTop, useActiveSection } from '../hooks/useScroll';
+import { useDebounce } from '../hooks/useDebounce';
 
 // Динамический импорт компонента RuleSection для разделения кода
-const RuleSection = dynamic(() => import('../../components/shared/ui/rule-section'), {
+const RuleSection = dynamic(() => import('../shared/ui/rule-section'), {
   ssr: false,
   loading: () => <div className="h-32 bg-slate-700/20 rounded-lg animate-pulse" />
 });

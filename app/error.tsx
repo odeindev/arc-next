@@ -1,6 +1,6 @@
 'use client';
 
-import ErrorPage from '../components/shared/error-section';
+import ErrorPage from '../shared/ui/error-section';
 
 export const ServerErrorPage = () => (
   <ErrorPage 

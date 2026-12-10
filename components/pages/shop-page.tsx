@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { cn } from "@/components/shared/lib/utils";
+import { cn } from "@/shared/lib/utils";
 import { LucideIcon } from "lucide-react";
-import { ContentSection } from "@/components/shared/ui";
-import { SectionHeader } from "@/components/shared/ui/section-header";
+import { ContentSection } from "@/shared/ui/content-section";
+import { SectionHeader } from "@/shared/ui/section-header";
 import { Product, products } from "../../public/data/products";
-import { ProductCard } from "../../components/entities/product/ui/product-card";
-import { ProductModal } from "../../components/entities/product/ui/product-modal";
+import { ProductCard } from "../entities/product/ui/product-card";
+import { ProductModal } from "../entities/product/ui/product-modal";
 import { ShoppingCart, Package, Key } from "lucide-react";
 import Link from "next/link";
-import useCartStore from "../../components/store/useCartStore";
+import useCartStore from "../store/useCartStore";
 
 interface ShopPageProps {
   className?: string;

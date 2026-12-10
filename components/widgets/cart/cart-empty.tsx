@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShoppingCart } from 'lucide-react';
-import { Button } from '@/components/shared/ui';
+import { Button } from '@/shared/ui/button';
 
 interface CartEmptyProps {
   className?: string;

@@ -1,7 +1,7 @@
 // app/_components/header.tsx
 "use client";
 
-import { cn } from "@/components/shared/lib/utils";
+import { cn } from "@/shared/lib/utils";
 import React, {
   useState,
   useEffect,
@@ -12,7 +12,8 @@ import React, {
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { Container, Button } from "@/components/shared/ui";
+import { Container } from "@/shared/ui/container";
+import { Button } from "@/shared/ui/button";
 import { AuthModal, useAuthModal } from "@/components/widgets/auth-modal";
 import { navLinks } from "./links";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";

@@ -3,7 +3,7 @@
 'use client';
 
 import React, { memo } from 'react';
-import { cn } from '@/components/shared/lib/utils';
+import { cn } from '@/shared/lib/utils';
 import { ServerFeaturesData } from '@/public/data/features';
 import { FeatureCard } from './feature-card';
 import { BonusSection } from './bonus-section';

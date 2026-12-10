@@ -1,11 +1,11 @@
-//components/features/auth/ui/login-form/use-login-form.ts
+// features/auth/use-login-form.ts
 
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signIn } from 'next-auth/react';
-import { loginSchema } from '../../model/schemas';
-import type { LoginFormData } from '../../model/types';
+import { loginSchema } from './schemas';
+import type { LoginFormData } from './types';
 
 export const useLoginForm = (onSuccess: () => void) => {
   const [error, setError] = useState<string | null>(null);

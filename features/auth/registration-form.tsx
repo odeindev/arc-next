@@ -1,4 +1,4 @@
-//components/features/auth/ui/registration-form/registration-form.tsx
+// features/auth/registration-form.tsx
 
 "use client";
 

@@ -1,11 +1,11 @@
-//components/features/auth/ui/registration-form/use-registration-form.ts
+// features/auth/use-registration-form.ts
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { authApi } from "../../api/auth-api";
-import { registrationSchema } from "../../model/schemas";
-import type { RegistrationFormData } from "../../model/types";
+import { authApi } from "./auth-api";
+import { registrationSchema } from "./schemas";
+import type { RegistrationFormData } from "./types";
 
 interface RegistrationResult {
   email: string;

@@ -5,7 +5,7 @@ import { prisma } from "@/server/db";
 import bcrypt from "bcryptjs";
 import { normalizeEmail } from "@/shared/lib/utils";
 import { confirmEmailWithCode } from "@/server/verification";
-import { verifyEmailRequestSchema } from "@/components/features/auth/model/schemas";
+import { verifyEmailRequestSchema } from "@/features/auth/schemas";
 import type { NextAuthOptions } from "next-auth";
 
 function toSessionUser(user: {

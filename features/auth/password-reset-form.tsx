@@ -1,4 +1,4 @@
-//components/features/auth/ui/password-reset-form/password-reset-form.tsx
+// features/auth/password-reset-form.tsx
 
 'use client';
 

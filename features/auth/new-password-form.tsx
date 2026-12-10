@@ -1,4 +1,4 @@
-//components/features/auth/ui/new-password-form/new-password-form.tsx
+// features/auth/new-password-form.tsx
 
 "use client";
 

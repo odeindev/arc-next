@@ -14,7 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { useSession } from "next-auth/react";
-import { MinecraftLinkCard } from "@/components/features/minecraft-link/ui/minecraft-link-card";
+import { MinecraftLinkCard } from "@/features/account/minecraft-link-card";
 
 interface CustomUser {
   id?: string;

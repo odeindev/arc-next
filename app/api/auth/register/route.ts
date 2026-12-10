@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/server/db";
-import { registerRequestSchema } from "@/components/features/auth/model/schemas";
+import { registerRequestSchema } from "@/features/auth/schemas";
 import { sendVerificationEmail } from "@/server/email";
 import {
   getResendCooldownSeconds,

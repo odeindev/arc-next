@@ -4,7 +4,7 @@
 import React from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import UserProfile from "@/components/entities/user/ui/user-profile";
+import UserProfile from "@/features/account/user-profile";
 
 export default function AccountPage() {
   const router = useRouter();

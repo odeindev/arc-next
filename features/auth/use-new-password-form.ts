@@ -1,11 +1,11 @@
-//components/features/auth/ui/new-password-form/use-new-password-form.ts
+// features/auth/use-new-password-form.ts
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { authApi } from "../../api/auth-api";
-import { newPasswordSchema } from "../../model/schemas";
-import type { NewPasswordFormData } from "../../model/types";
+import { authApi } from "./auth-api";
+import { newPasswordSchema } from "./schemas";
+import type { NewPasswordFormData } from "./types";
 
 // checking — проверяем ссылку, ready — показываем форму,
 // invalid — ссылка недействительна, success — пароль изменён

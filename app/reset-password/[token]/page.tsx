@@ -1,6 +1,6 @@
 // app/reset-password/[token]/page.tsx
 import type { Metadata } from "next";
-import { NewPasswordForm } from "@/components/features/auth";
+import { NewPasswordForm } from "@/features/auth/new-password-form";
 
 export const metadata: Metadata = {
   title: "Новый пароль — Arc Craft",

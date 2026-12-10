@@ -1,5 +1,5 @@
 // ============================================
-// features/auth/model/schemas.ts
+// features/auth/schemas.ts
 // ============================================
 import { z } from "zod";
 import { normalizeEmail } from "@/shared/lib/utils";

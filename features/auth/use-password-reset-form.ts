@@ -1,12 +1,12 @@
-//components/features/auth/ui/password-reset-form/use-password-reset-form.ts
+// features/auth/use-password-reset-form.ts
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-hot-toast";
-import { authApi } from "../../api/auth-api";
-import { passwordResetSchema } from "../../model/schemas";
-import type { PasswordResetFormData } from "../../model/types";
+import { authApi } from "./auth-api";
+import { passwordResetSchema } from "./schemas";
+import type { PasswordResetFormData } from "./types";
 
 export const usePasswordResetForm = (onSuccess: () => void) => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);

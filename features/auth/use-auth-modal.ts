@@ -1,4 +1,4 @@
-//components/widgets/auth-modal/model/use-auth-modal.ts
+// features/auth/use-auth-modal.ts
 
 import { useState } from "react";
 

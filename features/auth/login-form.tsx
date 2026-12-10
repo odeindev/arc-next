@@ -1,4 +1,4 @@
-//components/features/auth/ui/login-form/login-form.tsx
+// features/auth/login-form.tsx
 
 'use client';
 

@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import bcryptjs from "bcryptjs";
 import { prisma } from "@/server/db";
-import { updatePasswordRequestSchema } from "@/components/features/auth/model/schemas";
+import { updatePasswordRequestSchema } from "@/features/auth/schemas";
 import { findValidPasswordReset } from "@/server/password-reset";
 
 export async function POST(request: Request) {

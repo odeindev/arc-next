@@ -1,7 +1,7 @@
 // app/api/auth/reset-password/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/server/db";
-import { resetPasswordRequestSchema } from "@/components/features/auth/model/schemas";
+import { resetPasswordRequestSchema } from "@/features/auth/schemas";
 import { sendPasswordResetEmail } from "@/server/email";
 import {
   createPasswordResetToken,

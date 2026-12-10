@@ -1,10 +1,10 @@
-//components/features/auth/ui/verification-form/verification-form.tsx
+// features/auth/verification-form.tsx
 
 "use client";
 
 import React from "react";
 import { Button } from "@/shared/ui/button";
-import { authApi } from "../../api/auth-api";
+import { authApi } from "./auth-api";
 import { useVerificationForm } from "./use-verification-form";
 
 // Должно совпадать с паузой на сервере (VERIFICATION_RESEND_COOLDOWN_SECONDS)

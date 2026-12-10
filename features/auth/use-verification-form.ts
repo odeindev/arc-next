@@ -1,11 +1,11 @@
-//components/features/auth/ui/verification-form/use-verification-form.ts
+// features/auth/use-verification-form.ts
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
-import { verificationSchema } from "../../model/schemas";
-import type { VerificationFormData } from "../../model/types";
+import { verificationSchema } from "./schemas";
+import type { VerificationFormData } from "./types";
 
 export const useVerificationForm = (email: string, onSuccess: () => void) => {
   const [error, setError] = useState<string | null>(null);

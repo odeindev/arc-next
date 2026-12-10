@@ -1,5 +1,5 @@
 // ============================================
-// features/auth/model/types.ts
+// features/auth/types.ts
 // ============================================
 export interface LoginFormData {
   email: string;

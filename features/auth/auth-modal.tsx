@@ -1,16 +1,14 @@
-//components/widgets/auth-modal/ui/auth-modal.tsx
+// features/auth/auth-modal.tsx
 
 "use client";
 
 import React from "react";
 import { useRouter } from "next/navigation";
 import { Modal } from "@/shared/ui/modal";
-import {
-  LoginForm,
-  RegistrationForm,
-  PasswordResetForm,
-  VerificationForm,
-} from "@/components/features/auth";
+import { LoginForm } from "@/features/auth/login-form";
+import { RegistrationForm } from "@/features/auth/registration-form";
+import { PasswordResetForm } from "@/features/auth/password-reset-form";
+import { VerificationForm } from "@/features/auth/verification-form";
 
 interface AuthModalProps {
   isOpen: boolean;

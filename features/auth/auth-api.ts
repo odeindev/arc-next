@@ -1,5 +1,5 @@
 // ============================================
-// features/auth/api/auth-api.ts
+// features/auth/auth-api.ts
 // ============================================
 async function postJson(url: string, body: unknown, fallbackError: string) {
   const response = await fetch(url, {

@@ -1,7 +1,7 @@
 // @app/api/auth/resend-code/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/server/db";
-import { resendCodeRequestSchema } from "@/components/features/auth/model/schemas";
+import { resendCodeRequestSchema } from "@/features/auth/schemas";
 import { sendVerificationEmail } from "@/server/email";
 import {
   getResendCooldownSeconds,

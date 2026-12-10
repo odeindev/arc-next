@@ -1,109 +1,62 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { ShoppingCart, Store } from "lucide-react";
 import { cn } from "@/shared/lib/utils";
-import { LucideIcon } from "lucide-react";
 import { ContentSection } from "@/shared/ui/content-section";
 import { SectionHeader } from "@/shared/ui/section-header";
+import { SectionTitle } from "@/shared/ui/section-title";
+import { Pill } from "@/shared/ui/pill";
+import { NoResults } from "@/shared/ui/no-results";
 import { Product, products } from "./catalog";
+import { categories } from "./categories";
 import { ProductCard } from "./components/product-card";
 import { ProductModal } from "./components/product-modal";
-import { ShoppingCart, Package, Key } from "lucide-react";
-import Link from "next/link";
 import useCartStore from "./use-cart-store";
 
 interface ShopPageProps {
   className?: string;
 }
 
-const ProductSection: React.FC<{
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  products: Product[];
-  onOpenModal: (product: Product) => void;
-  isInCart: (id: number) => boolean;
-  onAddToCart: (product: Product) => void;
-  onRemoveFromCart: (id: number) => void;
-}> = ({
-  title,
-  description,
-  icon,
-  products,
-  onOpenModal,
-  isInCart,
-  onAddToCart,
-  onRemoveFromCart,
-}) => {
-  return (
-    <div className="mb-12">
-      <SectionHeader
-        title={title}
-        icon={icon}
-        extraContent={<p className="text-slate-300">{description}</p>}
-      />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            onOpenModal={onOpenModal}
-            isInCart={isInCart(product.id)}
-            onAddToCart={() => onAddToCart(product)}
-            onRemoveFromCart={() => onRemoveFromCart(product.id)}
-          />
-        ))}
-      </div>
-    </div>
-  );
-};
+// Колонки подстраиваются под ширину: 1–3 товара не растягиваются на весь ряд,
+// а 20 товаров просто переносятся на новые строки.
+const GRID = "grid grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] gap-5";
 
 export const ShopPage: React.FC<ShopPageProps> = ({ className }) => {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-
+  const [filter, setFilter] = useState<Product["type"] | "all">("all");
   const { items, addItem, removeItem, isInCart, _hasHydrated } = useCartStore();
 
-  const openModal = (product: Product) => setSelectedProduct(product);
+  // Категории, в которых есть товары (пустые не показываем)
+  const groups = useMemo(
+    () =>
+      categories
+        .map((category) => ({ ...category, products: products.filter((p) => p.type === category.type) }))
+        .filter((group) => group.products.length > 0),
+    [],
+  );
+  const visibleGroups = filter === "all" ? groups : groups.filter((g) => g.type === filter);
+  const cartItemsCount = items.reduce((count, item) => count + item.quantity, 0);
+
   const closeModal = () => setSelectedProduct(null);
-
-  const handleAddToCartFromModal = () => {
-    if (selectedProduct) {
-      addItem(selectedProduct);
-      closeModal();
-    }
-  };
-
-  const handleRemoveFromCartFromModal = () => {
-    if (selectedProduct) {
-      removeItem(selectedProduct.id);
-      closeModal();
-    }
-  };
-
-  const subscriptionProducts = products.filter(
-    (p) => p.type === "subscription",
-  );
-  const keyProducts = products.filter((p) => p.type === "key");
-  const cartItemsCount = items.reduce(
-    (count, item) => count + item.quantity,
-    0,
-  );
 
   return (
     <div className={cn("relative min-h-screen flex flex-col", className)}>
       {_hasHydrated && (
-        <div className="fixed top-24 right-2 z-50">
-          <Link href="/cart" className="relative block">
-            <div className="bg-slate-600 p-3 rounded-full shadow-lg hover:bg-slate-500 transition-colors">
-              <ShoppingCart className="text-white" size={24} />
-            </div>
-            {cartItemsCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-amber-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold pointer-events-none">
-                {cartItemsCount}
-              </span>
-            )}
-          </Link>
-        </div>
+        <Link
+          href="/cart"
+          aria-label="Корзина"
+          className="fixed right-4 top-24 z-50 flex items-center gap-2 rounded-full border border-line bg-surface-raised/90 px-4 py-2.5 shadow-lg backdrop-blur-sm transition-colors hover:border-primary/50"
+        >
+          <ShoppingCart className="text-primary" size={20} />
+          <span className="hidden text-sm font-medium text-fg-soft sm:inline">Корзина</span>
+          {cartItemsCount > 0 && (
+            <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground">
+              {cartItemsCount}
+            </span>
+          )}
+        </Link>
       )}
 
       <ContentSection
@@ -112,35 +65,69 @@ export const ShopPage: React.FC<ShopPageProps> = ({ className }) => {
         iconAlt="Shop Icon"
         className="flex-grow"
       >
-        <ProductSection
-          title="Привилегии"
-          description="Получите дополнительные возможности и преимущества на сервере с нашими привилегиями"
-          icon={Package}
-          products={subscriptionProducts}
-          onOpenModal={openModal}
-          isInCart={isInCart}
-          onAddToCart={addItem}
-          onRemoveFromCart={removeItem}
+        <SectionHeader
+          title="Каталог"
+          icon={Store}
+          extraContent={
+            groups.length > 1 && (
+              <div className="flex flex-wrap gap-2">
+                <Pill active={filter === "all"} count={products.length} onClick={() => setFilter("all")}>
+                  Все товары
+                </Pill>
+                {groups.map((group) => (
+                  <Pill
+                    key={group.type}
+                    active={filter === group.type}
+                    count={group.products.length}
+                    onClick={() => setFilter(group.type)}
+                  >
+                    {group.title}
+                  </Pill>
+                ))}
+              </div>
+            )
+          }
         />
 
-        <ProductSection
-          title="Ключи к кейсам"
-          description="Откройте уникальные предметы и ресурсы с помощью наших ключей"
-          icon={Key}
-          products={keyProducts}
-          onOpenModal={openModal}
-          isInCart={isInCart}
-          onAddToCart={addItem}
-          onRemoveFromCart={removeItem}
-        />
+        <div className="overflow-hidden rounded-xl bg-surface-raised shadow-xl backdrop-blur-sm">
+          {visibleGroups.length > 0 ? (
+            <div className="divide-y divide-line-subtle/50">
+              {visibleGroups.map((group) => (
+                <section key={group.type} className="p-6">
+                  <SectionTitle title={group.title} description={group.description} />
+                  <ul className={GRID}>
+                    {group.products.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        onOpenModal={setSelectedProduct}
+                        isInCart={isInCart(product.id)}
+                        onAddToCart={() => addItem(product)}
+                        onRemoveFromCart={() => removeItem(product.id)}
+                      />
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <NoResults title="Товаров пока нет" hint="Загляните сюда позже" />
+          )}
+        </div>
       </ContentSection>
 
       <ProductModal
         product={selectedProduct}
         onClose={closeModal}
         isInCart={selectedProduct ? isInCart(selectedProduct.id) : false}
-        onAddToCart={handleAddToCartFromModal}
-        onRemoveFromCart={handleRemoveFromCartFromModal}
+        onAddToCart={() => {
+          if (selectedProduct) addItem(selectedProduct);
+          closeModal();
+        }}
+        onRemoveFromCart={() => {
+          if (selectedProduct) removeItem(selectedProduct.id);
+          closeModal();
+        }}
       />
     </div>
   );

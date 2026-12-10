@@ -76,26 +76,26 @@ export const MinecraftLinkCard: React.FC<MinecraftLinkCardProps> = ({
   if (isLinked && currentUsername) {
     return (
       <div className={cn("flex flex-col gap-3", className)}>
-        <div className="flex items-center gap-3 bg-slate-800/60 rounded-lg px-4 py-3 border border-green-500/30">
-          <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_6px_#4ade80] shrink-0" />
+        <div className="flex items-center gap-3 bg-surface/60 rounded-lg px-4 py-3 border border-success-strong/30">
+          <div className="w-2 h-2 rounded-full bg-success shadow-[0_0_6px_var(--color-success)] shrink-0" />
           <div className="flex-1 min-w-0">
-            <p className="text-xs text-gray-400 leading-none mb-1">
+            <p className="text-xs text-fg-muted leading-none mb-1">
               Привязан никнейм
             </p>
-            <p className="text-white font-semibold truncate">
+            <p className="text-fg font-semibold truncate">
               {currentUsername}
             </p>
           </div>
           <button
             onClick={handleUnlink}
-            className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-red-400 transition-colors shrink-0 ml-2"
+            className="flex items-center gap-1.5 text-xs text-fg-muted hover:text-danger transition-colors shrink-0 ml-2"
           >
             <Unlink size={14} />
             Отвязать
           </button>
         </div>
 
-        {errorMsg && <p className="text-xs text-red-400">{errorMsg}</p>}
+        {errorMsg && <p className="text-xs text-danger">{errorMsg}</p>}
       </div>
     );
   }
@@ -104,10 +104,10 @@ export const MinecraftLinkCard: React.FC<MinecraftLinkCardProps> = ({
   if (state === "error") {
     return (
       <div className={cn("flex flex-col gap-3", className)}>
-        <p className="text-sm text-red-400">{errorMsg}</p>
+        <p className="text-sm text-danger">{errorMsg}</p>
         <button
           onClick={() => setState("idle")}
-          className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+          className="flex items-center gap-2 text-sm text-fg-muted hover:text-fg transition-colors"
         >
           <RefreshCw size={14} /> Попробовать снова
         </button>
@@ -126,14 +126,14 @@ export const MinecraftLinkCard: React.FC<MinecraftLinkCardProps> = ({
           className={cn("flex flex-col gap-4", className)}
         >
           {/* Инструкция */}
-          <p className="text-gray-400 leading-relaxed">
+          <p className="text-fg-muted leading-relaxed">
             Введи команду в игре в течение{" "}
-            <span className="text-white font-medium">10 минут</span>:
+            <span className="text-fg font-medium">10 минут</span>:
           </p>
 
           {/* Код-команда */}
           <div className="flex items-center gap-2">
-            <div className="flex-1 bg-slate-900 rounded-lg px-4 py-3 text-lg tracking-widest text-blue-300 border border-slate-600 select-all">
+            <div className="flex-1 bg-surface-deep rounded-lg px-4 py-3 text-lg tracking-widest text-info-soft border border-line select-all">
               /link {code}
             </div>
             <button
@@ -141,8 +141,8 @@ export const MinecraftLinkCard: React.FC<MinecraftLinkCardProps> = ({
               className={cn(
                 "p-3 rounded-lg border transition-all",
                 copied
-                  ? "bg-green-500/20 border-green-500/50 text-green-400"
-                  : "bg-slate-800 border-slate-600 text-gray-400 hover:text-white hover:border-slate-400",
+                  ? "bg-success-strong/20 border-success-strong/50 text-success"
+                  : "bg-surface border-line text-fg-muted hover:text-fg hover:border-line-strong",
               )}
               title="Скопировать"
             >
@@ -155,7 +155,7 @@ export const MinecraftLinkCard: React.FC<MinecraftLinkCardProps> = ({
 
           <button
             onClick={handleGenerateCode}
-            className="flex items-center gap-1.5 text-gray-500 hover:text-gray-300 transition-colors w-fit"
+            className="flex items-center gap-1.5 text-fg-subtle hover:text-fg-secondary transition-colors w-fit"
           >
             <RefreshCw size={12} /> Сгенерировать новый код
           </button>
@@ -167,7 +167,7 @@ export const MinecraftLinkCard: React.FC<MinecraftLinkCardProps> = ({
   // --- Состояние: idle / loading ---
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <p className="text-sm text-gray-400 leading-relaxed">
+      <p className="text-sm text-fg-muted leading-relaxed">
         Привяжи свой Minecraft-аккаунт, чтобы донат выдавался автоматически.
       </p>
 
@@ -179,8 +179,8 @@ export const MinecraftLinkCard: React.FC<MinecraftLinkCardProps> = ({
         className={cn(
           "flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg font-medium text-sm transition-all",
           state === "loading"
-            ? "bg-slate-700 text-gray-500 cursor-not-allowed"
-            : "bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-900/30",
+            ? "bg-surface-raised text-fg-subtle cursor-not-allowed"
+            : "bg-primary hover:bg-primary-hover text-primary-foreground shadow-lg shadow-primary/20",
         )}
       >
         {state === "loading" ? (
@@ -228,19 +228,19 @@ const CodeTimer: React.FC<CodeTimerProps> = ({ durationMs, onExpire }) => {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex justify-between text-gray-500">
+      <div className="flex justify-between text-fg-subtle">
         <span>Код действителен</span>
         <span
-          className={cn("", progress < 0.2 ? "text-red-400" : "text-gray-400")}
+          className={cn("", progress < 0.2 ? "text-danger" : "text-fg-muted")}
         >
           {minutes}:{seconds.toString().padStart(2, "0")}
         </span>
       </div>
-      <div className="h-1 bg-slate-700 rounded-full overflow-hidden">
+      <div className="h-1 bg-surface-raised rounded-full overflow-hidden">
         <motion.div
           className={cn(
             "h-full rounded-full",
-            progress < 0.2 ? "bg-red-500" : "bg-blue-500",
+            progress < 0.2 ? "bg-danger-strong" : "bg-info-strong",
           )}
           animate={{ width: `${progress * 100}%` }}
           transition={{ duration: 0.9, ease: "linear" }}

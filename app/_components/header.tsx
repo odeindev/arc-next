@@ -112,7 +112,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const renderNavLinks = (isMobile = false) => (
     <ul
       className={cn(
-        "flex flex-col list-none text-white font-semibold",
+        "flex flex-col list-none text-fg font-semibold",
         isMobile ? "gap-8 items-center" : "md:flex-row gap-6",
       )}
     >
@@ -123,11 +123,11 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
             <Link
               href={link.href}
               className={cn(
-                "text-white text-base font-bold relative transition-colors duration-300",
-                "after:absolute after:bottom-[-2px] after:h-[2px] after:bg-teal-400",
-                "after:transition-all after:duration-300 hover:text-teal-200",
+                "text-fg text-base font-bold relative transition-colors duration-300",
+                "after:absolute after:bottom-[-2px] after:h-[2px] after:bg-link",
+                "after:transition-all after:duration-300 hover:text-link-soft",
                 isActive
-                  ? "after:w-full after:left-0 text-teal-300"
+                  ? "after:w-full after:left-0 text-link-hover"
                   : "after:w-0 after:right-0 hover:after:w-full hover:after:left-0",
               )}
             >
@@ -177,20 +177,21 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
         )}
       >
         <Button
-          color="green"
+          color="blue"
           text="Войти"
           className={cn(
             buttonClassName,
-            "transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/20 hover:scale-105",
+            "transition-all duration-300 hover:shadow-lg hover:shadow-info-strong/20 hover:scale-105",
           )}
           onClick={handleOpenLogin}
         />
         <Button
-          color="blue"
+          color="amber"
+          variant="primary"
           text="Регистрация"
           className={cn(
             buttonClassName,
-            "transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20 hover:scale-105",
+            "transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:scale-105",
           )}
           onClick={handleOpenRegister}
         />
@@ -204,8 +205,8 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
         className={cn(
           "font-[Mulish] top-0 left-0 right-0 w-full z-50 transition-all duration-300",
           isScrolled
-            ? "backdrop-blur-md bg-gray-900/90 shadow-xl"
-            : "bg-gradient-to-b from-gray-900/90 to-slate-800/80 shadow-lg",
+            ? "backdrop-blur-md bg-surface-deep/90 shadow-xl"
+            : "bg-gradient-to-b from-surface-deep/90 to-surface/80 shadow-lg",
           className,
         )}
       >
@@ -222,7 +223,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                   className="transition-all duration-500 ease-in-out group-hover:rotate-12 group-hover:scale-110"
                 />
               </div>
-              <h1 className="font-[Chakra_Petch] text-white font-semibold text-xl hidden sm:block transition-all duration-300 group-hover:text-teal-300">
+              <h1 className="font-[Chakra_Petch] text-fg font-semibold text-xl hidden sm:block transition-all duration-300 group-hover:text-link-hover">
                 Arc Craft
               </h1>
             </Link>
@@ -237,7 +238,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden text-white p-1 rounded-md transition-all duration-300 hover:bg-white/10"
+              className="md:hidden text-fg p-1 rounded-md transition-all duration-300 hover:bg-highlight/10"
               onClick={toggleMenu}
               aria-label={isMenuOpen ? "Закрыть меню" : "Открыть меню"}
             >
@@ -255,14 +256,14 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
           {/* Mobile Navigation */}
           {isMenuOpen && (
             <div
-              className="inset-0 z-40 bg-gray-900/50 backdrop-blur-sm md:hidden"
+              className="inset-0 z-40 bg-surface-deep/50 backdrop-blur-sm md:hidden"
               aria-hidden="true"
             />
           )}
           <nav
             ref={menuRef}
             className={cn(
-              "mt-4 p-6 md:hidden flex flex-col items-center gap-4 bg-gray-800 rounded-lg shadow-xl",
+              "mt-4 p-6 md:hidden flex flex-col items-center gap-4 bg-surface rounded-lg shadow-xl",
               "transition-all duration-300 ease-in-out",
               isMenuOpen
                 ? "opacity-100 translate-y-0"

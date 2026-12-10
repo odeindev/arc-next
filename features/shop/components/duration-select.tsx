@@ -31,7 +31,7 @@ export const DurationSelect: React.FC<DurationSelectProps> = ({
       <button
         ref={buttonRef}
         type="button"
-        className="flex h-10 w-full items-center justify-between rounded-lg bg-slate-700 px-3 text-white transition-all hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+        className="flex h-10 w-full items-center justify-between rounded-lg bg-surface-raised px-3 text-fg transition-all hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-primary/50"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -55,8 +55,8 @@ export const DurationSelect: React.FC<DurationSelectProps> = ({
             role="option"
             aria-selected={value === option.value}
             tabIndex={0}
-            className={`cursor-pointer px-4 py-3 text-white transition-colors hover:bg-slate-700 ${
-              value === option.value ? "bg-amber-500/20 font-medium" : ""
+            className={`cursor-pointer px-4 py-3 text-fg transition-colors hover:bg-surface-raised ${
+              value === option.value ? "bg-primary-hover/20 font-medium" : ""
             }`}
             onClick={() => handleSelect(option.value)}
             onKeyDown={(e) => {

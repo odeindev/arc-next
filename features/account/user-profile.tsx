@@ -58,11 +58,11 @@ interface InfoCardProps {
 const InfoCard: React.FC<InfoCardProps> = ({ title, children, className }) => (
   <div
     className={cn(
-      "bg-slate-700 rounded-xl p-6 shadow-md transition-all hover:shadow-lg hover:bg-slate-600",
+      "bg-surface-raised rounded-xl p-6 shadow-md transition-all hover:shadow-lg hover:bg-surface-hover",
       className,
     )}
   >
-    <h2 className="text-2xl font-semibold text-gray-200 mb-4 border-b border-slate-500 pb-2">
+    <h2 className="text-2xl font-semibold text-fg-soft mb-4 border-b border-line-strong pb-2">
       {title}
     </h2>
     <div className="space-y-3">{children}</div>
@@ -78,9 +78,9 @@ interface InfoRowProps {
 // Компонент для отдельной строки с информацией
 const InfoRow: React.FC<InfoRowProps> = ({ icon, label, value }) => (
   <div className="flex items-center text-lg">
-    {icon && <span className="text-blue-400 mr-3">{icon}</span>}
-    <span className="text-gray-300 mr-2">{label}:</span>
-    <span className="text-white font-medium">{value}</span>
+    {icon && <span className="text-info mr-3">{icon}</span>}
+    <span className="text-fg-secondary mr-2">{label}:</span>
+    <span className="text-fg font-medium">{value}</span>
   </div>
 );
 
@@ -155,8 +155,8 @@ const UserProfile: React.FC<Props> = ({ className, ...providedProps }) => {
   // Пока идет загрузка данных
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-slate-900">
-        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-blue-500"></div>
+      <div className="flex justify-center items-center min-h-screen bg-surface-deep">
+        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-info-strong"></div>
       </div>
     );
   }
@@ -173,24 +173,24 @@ const UserProfile: React.FC<Props> = ({ className, ...providedProps }) => {
   };
 
   const getPrivilegeColor = (priv: string | null): string => {
-    if (!priv || priv === "Нет привилегий") return "text-gray-400";
-    return "text-green-400";
+    if (!priv || priv === "Нет привилегий") return "text-fg-muted";
+    return "text-success";
   };
 
   const getPositionColor = (pos: string | null): string => {
     if (!pos) return "";
-    if (pos.toLowerCase().includes("админ")) return "text-red-400";
-    if (pos.toLowerCase().includes("модер")) return "text-orange-400";
-    return "text-blue-400";
+    if (pos.toLowerCase().includes("админ")) return "text-danger";
+    if (pos.toLowerCase().includes("модер")) return "text-warning";
+    return "text-info";
   };
 
   return (
-    <div className={cn("relative min-h-screen bg-slate-900/70", className)}>
+    <div className={cn("relative min-h-screen bg-surface-deep/70", className)}>
       <main className="container mx-auto px-4 py-12">
-        <div className="bg-gradient-to-br from-slate-800 to-slate-700 text-white p-8 rounded-xl shadow-xl max-w-6xl mx-auto">
+        <div className="bg-gradient-to-br from-surface to-surface-raised text-fg p-8 rounded-xl shadow-xl max-w-6xl mx-auto">
           {/* Верхняя секция с профилем */}
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-10 pb-6 border-b border-slate-600">
-            <div className="relative group w-32 h-32 rounded-full overflow-hidden border-4 border-slate-600 hover:border-blue-500 transition-all">
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-10 pb-6 border-b border-line">
+            <div className="relative group w-32 h-32 rounded-full overflow-hidden border-4 border-line hover:border-info-strong transition-all">
               {avatar ? (
                 <Image
                   src={avatar}
@@ -199,12 +199,12 @@ const UserProfile: React.FC<Props> = ({ className, ...providedProps }) => {
                   className="object-cover"
                 />
               ) : (
-                <div className="w-full h-full bg-slate-700 flex items-center justify-center">
-                  <UserCircle size={64} className="text-slate-400" />
+                <div className="w-full h-full bg-surface-raised flex items-center justify-center">
+                  <UserCircle size={64} className="text-fg-muted" />
                 </div>
               )}
-              <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                <p className="text-white text-sm font-medium">Изменить</p>
+              <div className="absolute inset-0 bg-scrim/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <p className="text-fg text-sm font-medium">Изменить</p>
               </div>
               <input
                 type="file"
@@ -216,7 +216,7 @@ const UserProfile: React.FC<Props> = ({ className, ...providedProps }) => {
             </div>
 
             <div className="text-center md:text-left">
-              <h1 className="text-4xl font-bold text-gray-100 mb-2">
+              <h1 className="text-4xl font-bold text-fg-soft mb-2">
                 {userData.nickname}
               </h1>
               <p className={`text-xl ${getPrivilegeColor(userData.privilege)}`}>
@@ -231,10 +231,10 @@ const UserProfile: React.FC<Props> = ({ className, ...providedProps }) => {
                   {userData.position}
                 </p>
               )}
-              <p className="text-blue-300 mt-2">
+              <p className="text-info-soft mt-2">
                 ID: {session?.user?.id || "Не указан"}
               </p>
-              <p className="text-gray-400">
+              <p className="text-fg-muted">
                 {session?.user?.email || "Email не указан"}
               </p>
             </div>
@@ -304,8 +304,8 @@ const UserProfile: React.FC<Props> = ({ className, ...providedProps }) => {
           </div>
 
           {/* Секция кнопок */}
-          <div className="mt-8 bg-slate-700 rounded-xl p-6">
-            <h2 className="text-2xl font-semibold text-gray-200 mb-4 border-b border-slate-500 pb-2">
+          <div className="mt-8 bg-surface-raised rounded-xl p-6">
+            <h2 className="text-2xl font-semibold text-fg-soft mb-4 border-b border-line-strong pb-2">
               Присоединиться к команде
             </h2>
             <div className="flex flex-wrap gap-4">

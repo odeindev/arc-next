@@ -20,7 +20,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   return (
     <form className="space-y-6" onSubmit={onSubmit}>
       <div>
-        <label htmlFor="email" className="block text-sm font-medium leading-6 text-white">
+        <label htmlFor="email" className="block text-sm font-medium leading-6 text-fg">
           Электронный адрес
         </label>
         <div className="mt-2">
@@ -29,11 +29,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             type="email"
             autoComplete="email"
             {...form.register('email')}
-            className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+            className="px-2 bg-field block w-full rounded-md border-0 py-1.5 text-field-fg shadow-sm focus:ring-2 focus:ring-inset focus:ring-focus sm:text-sm sm:leading-6"
           />
         </div>
         {form.formState.errors.email && (
-          <p className="mt-1 text-sm text-red-400">
+          <p className="mt-1 text-sm text-danger">
             {form.formState.errors.email.message}
           </p>
         )}
@@ -41,13 +41,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
       <div>
         <div className="flex items-center justify-between">
-          <label htmlFor="password" className="block text-sm font-medium leading-6 text-white">
+          <label htmlFor="password" className="block text-sm font-medium leading-6 text-fg">
             Пароль
           </label>
           <button
             type="button"
             onClick={onForgotPassword}
-            className="text-sm font-semibold text-indigo-300 hover:text-gray-400"
+            className="text-sm font-semibold text-link-alt hover:text-fg-muted"
           >
             Забыли пароль?
           </button>
@@ -58,18 +58,18 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             type="password"
             autoComplete="current-password"
             {...form.register('password')}
-            className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+            className="px-2 bg-field block w-full rounded-md border-0 py-1.5 text-field-fg shadow-sm focus:ring-2 focus:ring-inset focus:ring-focus sm:text-sm sm:leading-6"
           />
         </div>
         {form.formState.errors.password && (
-          <p className="mt-1 text-sm text-red-400">
+          <p className="mt-1 text-sm text-danger">
             {form.formState.errors.password.message}
           </p>
         )}
       </div>
 
       {error && (
-        <p className="text-[rgba(239,68,68,0.6)] px-4 py-1 text-center text-sm bg-slate-900 rounded-md transition-all duration-300 ease-in-out hover:bg-slate-700 hover:text-white">
+        <p className="text-danger-strong/60 px-4 py-1 text-center text-sm bg-surface-deep rounded-md transition-all duration-300 ease-in-out hover:bg-surface-raised hover:text-fg">
           {error}
         </p>
       )}

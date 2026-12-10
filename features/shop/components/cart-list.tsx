@@ -1,7 +1,6 @@
 // components/cart/CartList.tsx
 
 import React, { useState, useEffect } from "react";
-import { ShoppingCart } from "lucide-react";
 import { CartItem } from "@/features/shop/components/cart-item";
 import { CartItem as CartItemType } from "@/features/shop/use-cart-store";
 import { useCartCalculations } from "@/features/shop/use-cart-calculations";
@@ -40,15 +39,8 @@ const CartList: React.FC<CartListProps> = ({
   }, [dropdownOpen]);
 
   return (
-    <div className="bg-slate-800/70 backdrop-blur-sm rounded-xl overflow-hidden mb-8 shadow-xl">
-      <div className="bg-gradient-to-r from-slate-700 to-slate-700/70 p-6 rounded-t-xl border-l-4 border-amber-400 shadow-lg shadow-amber-500/5">
-        <h2 className="text-2xl text-white font-bold flex items-center">
-          <ShoppingCart className="mr-3 text-amber-400" size={24} />
-          Товары в корзине ({items.length})
-        </h2>
-      </div>
-
-      <div className="hidden md:grid grid-cols-12 gap-4 text-slate-300 border-b border-slate-700/70 p-6">
+    <div className="bg-surface-raised backdrop-blur-sm rounded-xl overflow-hidden mb-6 shadow-xl">
+      <div className="hidden md:grid grid-cols-12 gap-4 text-fg-secondary border-b border-line-subtle/70 p-6">
         <div className="col-span-6 font-medium">Товар</div>
         <div className="col-span-2 text-center font-medium">Цена</div>
         <div className="col-span-2 text-center font-medium">

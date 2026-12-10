@@ -45,17 +45,17 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 flex items-center justify-center z-50 bg-black/70 backdrop-blur-sm ${
+      className={`fixed inset-0 flex items-center justify-center z-50 bg-scrim/70 backdrop-blur-sm ${
         closing ? "animate-fadeOut" : "animate-fadeIn"
       }`}
     >
       <div
-        className={`relative flex min-h-[320px] w-full max-w-md flex-col justify-center px-6 py-8 lg:px-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 shadow-xl ${
+        className={`relative flex min-h-[320px] w-full max-w-md flex-col justify-center px-6 py-8 lg:px-10 rounded-xl bg-gradient-to-br from-surface to-surface-deep border border-line-subtle shadow-xl ${
           closing ? "modal-exit" : "modal-enter"
         } ${contentClassName}`}
       >
         <button
-          className="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-700 hover:bg-slate-600 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer transition-colors"
+          className="absolute top-4 right-4 text-fg-muted hover:text-fg bg-surface-raised hover:bg-surface-hover rounded-full w-8 h-8 flex items-center justify-center cursor-pointer transition-colors"
           onClick={onClose}
           aria-label="Закрыть"
         >
@@ -66,7 +66,7 @@ export const Modal: React.FC<ModalProps> = ({
           <div className="sm:mx-auto sm:w-full sm:max-w-sm">
             {logoSrc && (
               <div className="flex justify-center">
-                <div className="border border-gray-500 rounded-full bg-gradient-to-br from-gray-700 to-slate-600 p-2 shadow-xl">
+                <div className="border border-line-strong rounded-full bg-gradient-to-br from-surface-raised to-surface-hover p-2 shadow-xl">
                   <Image
                     src={logoSrc}
                     width={48}
@@ -79,7 +79,7 @@ export const Modal: React.FC<ModalProps> = ({
             )}
 
             {title && (
-              <h2 className="mt-4 text-center text-2xl font-bold leading-9 tracking-tight text-white">
+              <h2 className="mt-4 text-center text-2xl font-bold leading-9 tracking-tight text-fg">
                 {title}
               </h2>
             )}

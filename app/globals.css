@@ -1,138 +1,196 @@
-  @import "tailwindcss";
-  @import "tw-animate-css";
+@import "tailwindcss";
+@import "tw-animate-css";
 
-  /* Стандартные настройки из shadcn */
-  @layer base {
-    :root {
-      --font-mulish: 'Mulish', sans-serif;
-      --font-chakra-petch: 'Chakra Petch', sans-serif;
-      --background: 0 0% 100%;
-      --foreground: 222.2 84% 4.9%;
-      --card: 0 0% 100%;
-      --card-foreground: 222.2 84% 4.9%;
-      --popover: 0 0% 100%;
-      --popover-foreground: 222.2 84% 4.9%;
-      --primary: 221.2 83.2% 53.3%;
-      --primary-foreground: 210 40% 98%;
-      --secondary: 210 40% 96.1%;
-      --secondary-foreground: 222.2 47.4% 11.2%;
-      --muted: 210 40% 96.1%;
-      --muted-foreground: 215.4 16.3% 46.9%;
-      --accent: 210 40% 96.1%;
-      --accent-foreground: 222.2 47.4% 11.2%;
-      --destructive: 0 84.2% 60.2%;
-      --destructive-foreground: 210 40% 98%;
-      --border: 214.3 31.8% 91.4%;
-      --input: 214.3 31.8% 91.4%;
-      --ring: 221.2 83.2% 53.3%;
-      --radius: 0.75rem;
-      --chart-1: 12 76% 61%;
-      --chart-2: 173 58% 39%;
-      --chart-3: 197 37% 24%;
-      --chart-4: 43 74% 66%;
-      --chart-5: 27 87% 67%;
-    }
+/* ==========================================================================
+   ЦВЕТОВЫЕ ТОКЕНЫ
+   --------------------------------------------------------------------------
+   Единственное место, где живёт палитра проекта.
+   В компонентах используем ТОЛЬКО семантические классы:
+     bg-surface, text-fg-muted, border-line, text-primary, bg-danger/20 ...
+   и не используем сырые цвета (slate-*, amber-*, white, #hex, rgba()).
 
-    .dark {
-      --background: 222.2 84% 4.9%;
-      --foreground: 210 40% 98%;
-      --card: 222.2 84% 4.9%;
-      --card-foreground: 210 40% 98%;
-      --popover: 222.2 84% 4.9%;
-      --popover-foreground: 210 40% 98%;
-      --primary: 217.2 91.2% 59.8%;
-      --primary-foreground: 222.2 47.4% 11.2%;
-      --secondary: 217.2 32.6% 17.5%;
-      --secondary-foreground: 210 40% 98%;
-      --muted: 217.2 32.6% 17.5%;
-      --muted-foreground: 215 20.2% 65.1%;
-      --accent: 217.2 32.6% 17.5%;
-      --accent-foreground: 210 40% 98%;
-      --destructive: 0 62.8% 30.6%;
-      --destructive-foreground: 210 40% 98%;
-      --border: 217.2 32.6% 17.5%;
-      --input: 217.2 32.6% 17.5%;
-      --ring: 224.3 76.3% 48%;
-      --chart-1: 220 70% 50%;
-      --chart-2: 160 60% 45%;
-      --chart-3: 30 80% 55%;
-      --chart-4: 280 65% 60%;
-      --chart-5: 340 75% 55%;
-    }
+   Чтобы сменить палитру — правим значения здесь. Чтобы добавить светлую
+   тему — переопределяем те же токены в селекторе (напр. .light { ... }).
+   Значения ссылаются на палитру Tailwind (var(--color-slate-800) и т.д.),
+   поэтому текущий вид интерфейса сохранён один в один.
+   ========================================================================== */
+@theme {
+  /* ── Фон и поверхности (от самой тёмной к самой светлой) ── */
+  --color-page: var(--color-black);              /* фон <body> */
+  --color-surface-deep: var(--color-slate-900);  /* утопленные блоки, инпуты-коды */
+  --color-surface: var(--color-slate-800);       /* основной фон секций и карточек */
+  --color-surface-raised: var(--color-slate-700);/* приподнятые блоки внутри секций */
+  --color-surface-hover: var(--color-slate-600); /* hover/градиенты поверх raised */
+  --color-surface-active: var(--color-slate-500);/* сильный hover/active */
+  --color-scrim: var(--color-black);             /* затемнение под модалками, оверлеи на фото */
+  --color-highlight: var(--color-white);         /* светлые полупрозрачные подсветки (bg-highlight/10) */
+
+  /* ── Текст ── */
+  --color-fg: var(--color-white);                /* основной текст и заголовки */
+  --color-fg-soft: var(--color-slate-200);       /* подзаголовки, крупный второстепенный текст */
+  --color-fg-secondary: var(--color-slate-300);  /* обычный второстепенный текст */
+  --color-fg-muted: color-mix(in oklab, var(--color-slate-400), var(--color-slate-300) 35%); /* подписи, иконки (≥4.5:1 на surface-raised) */
+  --color-fg-subtle: var(--color-slate-400);     /* третичный текст (slate-500 давал 2.2–3.1:1 — ниже нормы) */
+  --color-fg-inverse: var(--color-slate-900);    /* текст на светлых/акцентных заливках */
+
+  /* ── Границы ── */
+  --color-line-subtle: var(--color-slate-700);
+  --color-line: var(--color-slate-600);
+  --color-line-strong: var(--color-slate-500);
+
+  /* ── Основной акцент бренда (янтарь) ── */
+  --color-primary: var(--color-amber-400);
+  --color-primary-soft: var(--color-amber-300);
+  --color-primary-hover: var(--color-amber-500);
+  --color-primary-deep: var(--color-amber-600);
+  --color-primary-foreground: var(--color-slate-900);
+
+  /* ── Информационный / интерактивный (синий) ── */
+  --color-info-soft: var(--color-blue-300);
+  --color-info: var(--color-blue-400);
+  --color-info-strong: var(--color-blue-500);
+  --color-info-deep: var(--color-blue-600);
+
+  /* ── Статусы ── */
+  --color-success: var(--color-green-400);
+  --color-success-strong: var(--color-green-500);
+  --color-danger: var(--color-red-400);
+  --color-danger-strong: var(--color-red-500);
+  --color-danger-deep: var(--color-red-700);
+  --color-warning: var(--color-orange-400);
+  --color-warning-strong: var(--color-orange-500);
+  --color-warning-deep: var(--color-orange-700);
+
+  /* ── Навигация и ссылки (бирюзовый, шапка/футер) ── */
+  --color-link-soft: var(--color-teal-200);
+  --color-link-hover: var(--color-teal-300);
+  --color-link: var(--color-teal-400);
+  --color-link-strong: var(--color-teal-500);
+  --color-link-alt: var(--color-indigo-300);     /* ссылки в формах авторизации */
+
+  /* ── Поля ввода ── */
+  --color-field: var(--color-amber-50);
+  --color-field-fg: var(--color-gray-900);
+  --color-focus: var(--color-indigo-600);        /* кольцо фокуса в полях */
+
+  /* ── Декоративные градиенты ── */
+  --color-spectrum-light: var(--color-cyan-200); /* градиент заголовков hero/features */
+  --color-spectrum-soft: var(--color-cyan-300);
+  --color-spectrum: var(--color-cyan-400);
+  --color-spectrum-deep: var(--color-cyan-600);
+  --color-alt: var(--color-purple-500);          /* страница 404 */
+  --color-alt-deep: var(--color-purple-700);
+  --color-alt-2: var(--color-indigo-500);
+  --color-alt-2-deep: var(--color-indigo-600);
+  --color-glow: #ffdc00;                         /* золотое свечение иконок/кнопок */
+
+  /* ── Цветные кнопки (shared/ui/button.tsx): основной и тёмный тон ── */
+  --color-btn-green: var(--color-green-500);
+  --color-btn-green-deep: var(--color-green-700);
+  --color-btn-blue: var(--color-blue-500);
+  --color-btn-blue-deep: var(--color-blue-600);
+  --color-btn-orange: var(--color-orange-500);
+  --color-btn-orange-deep: var(--color-orange-600);
+  --color-btn-amber: var(--color-yellow-500);
+  --color-btn-amber-deep: var(--color-yellow-600);
+  --color-btn-purple: var(--color-purple-500);
+  --color-btn-purple-deep: var(--color-purple-600);
+  --color-btn-turquoise: #2da4aa;
+  --color-btn-turquoise-deep: #248388;
+  --color-btn-red: var(--color-red-500);
+  --color-btn-red-deep: var(--color-red-600);
+
+  /* ── Скроллбар ── */
+  --color-scroll-track: #1c1c1c;
+  --color-scroll-thumb: #4a90e2;
+  --color-scroll-thumb-hover: #357abd;
+
+  /* ── Алиасы для shadcn/ui: новые компоненты shadcn заработают сразу ── */
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-fg);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-fg);
+  --color-popover: var(--color-surface-raised);
+  --color-popover-foreground: var(--color-fg);
+  --color-secondary: var(--color-surface-raised);
+  --color-secondary-foreground: var(--color-fg);
+  --color-muted: var(--color-surface-raised);
+  --color-muted-foreground: var(--color-fg-muted);
+  --color-accent: var(--color-surface-hover);
+  --color-accent-foreground: var(--color-fg);
+  --color-destructive: var(--color-danger-strong);
+  --color-destructive-foreground: var(--color-fg);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-primary);
+
+  --radius: 0.75rem;
+}
+
+:root {
+  --font-mulish: 'Mulish', sans-serif;
+  --font-chakra-petch: 'Chakra Petch', sans-serif;
+}
+
+/* ── Анимации модальных окон ── */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes fadeInScale {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeOutScale {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+
+.animate-fadeIn { animation: fadeIn 0.3s ease-in-out; }
+.animate-fadeOut { animation: fadeOut 0.3s ease-in-out; }
+.animate-scaleIn { animation: fadeInScale 0.3s ease-out forwards; }
+.modal-enter { animation: fadeInScale 0.3s ease-out forwards; }
+.modal-exit { animation: fadeOutScale 0.3s ease-out forwards; }
+
+/* ── Страницы FAQ / Правила (раньше жили в <style jsx global> в rules-page) ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes section-highlight-animation {
+  0% { background-color: transparent; }
+  30% { background-color: color-mix(in srgb, var(--color-warning) 30%, transparent); }
+  100% { background-color: transparent; }
+}
+
+.animate-fade-in { animation: fadeInUp 0.5s ease-in-out; }
+.section-highlight { animation: section-highlight-animation 1.8s ease-in-out; }
+
+/* ── Скроллбар ── */
+body::-webkit-scrollbar { width: 12px !important; }
+body::-webkit-scrollbar-track { background-color: var(--color-scroll-track) !important; }
+body::-webkit-scrollbar-thumb {
+  background-color: var(--color-scroll-thumb) !important;
+  border-radius: 10px !important;
+  border: 3px solid var(--color-scroll-track) !important;
+}
+body::-webkit-scrollbar-thumb:hover { background-color: var(--color-scroll-thumb-hover) !important; }
+body::-webkit-scrollbar-corner { background-color: var(--color-scroll-track) !important; }
+
+/* ── Доступность: уважаем системную настройку «уменьшить движение» ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  /* Анимации для модальных окон */
-  @keyframes fadeIn {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-
-  @keyframes fadeOut {
-    0% { opacity: 1; }
-    100% { opacity: 0; }
-  }
-
-  @keyframes fadeInScale {
-    0% {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes fadeOutScale {
-    0% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-  }
-
-  .animate-fadeIn {
-    animation: fadeIn 0.3s ease-in-out;
-  }
-
-  .animate-fadeOut {
-    animation: fadeOut 0.3s ease-in-out;
-  }
-
-  .animate-scaleIn {
-    animation: fadeInScale 0.3s ease-out forwards;
-  }
-
-  .modal-enter {
-    animation: fadeInScale 0.3s ease-out forwards;
-  }
-
-  .modal-exit {
-    animation: fadeOutScale 0.3s ease-out forwards;
-  }
-
-  /* Видоизмененный скроллбар */
-  body::-webkit-scrollbar {
-    width: 12px !important;
-  }
-
-  body::-webkit-scrollbar-track {
-    background-color: #1C1C1C !important;
-  }
-
-  body::-webkit-scrollbar-thumb {
-    background-color: #4A90E2 !important;
-    border-radius: 10px !important;
-    border: 3px solid #1C1C1C !important;
-  }
-
-  body::-webkit-scrollbar-thumb:hover {
-    background-color: #357ABD !important;
-  }
-
-  body::-webkit-scrollbar-corner {
-    background-color: #1C1C1C !important;
-  }
+}

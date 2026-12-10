@@ -20,7 +20,7 @@ export const PasswordResetForm: React.FC<PasswordResetFormProps> = ({
       <div>
         <label 
           htmlFor="email" 
-          className="block text-sm font-medium leading-6 text-white"
+          className="block text-sm font-medium leading-6 text-fg"
         >
           Электронный адрес
         </label>
@@ -31,18 +31,18 @@ export const PasswordResetForm: React.FC<PasswordResetFormProps> = ({
             autoComplete="email"
             disabled={isLoading}
             {...form.register('email')}
-            className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+            className="px-2 bg-field block w-full rounded-md border-0 py-1.5 text-field-fg shadow-sm focus:ring-2 focus:ring-inset focus:ring-focus sm:text-sm sm:leading-6"
           />
         </div>
         {form.formState.errors.email && (
-          <p className="mt-1 text-sm text-red-400">
+          <p className="mt-1 text-sm text-danger">
             {form.formState.errors.email.message}
           </p>
         )}
       </div>
 
       {successMessage && (
-        <p className="text-green-400 px-4 py-2 text-center text-sm bg-slate-800 rounded-md">
+        <p className="text-success px-4 py-2 text-center text-sm bg-surface rounded-md">
           {successMessage}
         </p>
       )}

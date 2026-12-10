@@ -20,8 +20,8 @@ export default function AccountPage() {
   // Показываем загрузку, пока проверяется сессия
   if (status === "loading") {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-slate-900">
-        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-blue-500"></div>
+      <div className="flex justify-center items-center min-h-screen bg-surface-deep">
+        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-info-strong"></div>
       </div>
     );
   }

@@ -28,7 +28,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" className={mulish.className} suppressHydrationWarning>
-      <body className="antialiased bg-black">
+      <body className="antialiased bg-page">
         <ClientLayout>{children}</ClientLayout>
         <strong className={chakraPetch.className}></strong>
       </body>

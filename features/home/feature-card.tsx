@@ -37,22 +37,22 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
       viewport={{ once: true, margin: "-50px" }}
       variants={cardVariants}
     >
-      <div className="group flex items-start p-6 bg-gradient-to-b from-slate-600/70 to-transparent hover:bg-slate-500/40 transition-all duration-300 ease-out rounded-lg hover:shadow-[0_5px_15px_rgba(0,0,0,0.2)] h-full hover:scale-105">
+      <div className="group flex items-start p-6 bg-gradient-to-b from-surface-hover/70 to-transparent hover:bg-surface-active/40 transition-all duration-300 ease-out rounded-lg hover:shadow-[0_5px_15px_color-mix(in_srgb,var(--color-scrim)_20%,transparent)] h-full hover:scale-105">
         <div className="flex-shrink-0 mr-5">
           <Image 
             src={imgURL} 
             alt={title} 
-            className="w-12 h-12 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(255,220,0,0.6)]" 
+            className="w-12 h-12 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_color-mix(in_srgb,var(--color-glow)_60%,transparent)]" 
             width={48} 
             height={48}
             loading="lazy"
           />
         </div>
         <div className="flex-1 transition-all duration-300 group-hover:translate-y-[-2px]">
-          <h3 className="text-amber-400 font-bold text-xl mb-3 group-hover:text-amber-300">
+          <h3 className="text-primary font-bold text-xl mb-3 group-hover:text-primary-soft">
             {title}
           </h3>
-          <p className="text-white font-base text-base leading-relaxed">
+          <p className="text-fg font-base text-base leading-relaxed">
             {description}
           </p>
         </div>

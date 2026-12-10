@@ -6,12 +6,12 @@ export const NotFoundPage = () => (
     title="Ой! Мы не нашли такой страницы."
     description="Возможно, она была перемещена или удалена."
     buttonColor="purple"
-    backgroundGradient="from-slate-900 via-slate-800 to-slate-900"
+    backgroundGradient="from-surface-deep via-surface to-surface-deep"
     decorationColors={{
-      primary: 'purple-700',
-      secondary: 'indigo-600'
+      primary: 'bg-alt-deep',
+      secondary: 'bg-alt-2-deep'
     }}
-    decorationGradient="from-purple-500 to-indigo-500"
+    decorationGradient="from-alt to-alt-2"
   />
 );
 

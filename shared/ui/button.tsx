@@ -11,50 +11,52 @@ interface ButtonProps {
   disabled?: boolean;
   children?: ReactNode;
   icon?: ReactNode;
+  /** tinted — полупрозрачная заливка цветом (по умолчанию); primary — сплошная заливка бренд-цветом для главного действия на экране */
+  variant?: 'tinted' | 'primary';
 }
 
 const colorClasses = {
   green: {
-    gradient: 'from-[rgba(34,197,94,0.3)] to-[rgba(21,128,61,0.3)] hover:from-[rgba(34,197,94,0.4)] hover:to-[rgba(21,128,61,0.4)]',
-    border: 'border-[rgba(34,197,94,0.5)]',
-    boxShadow: 'hover:shadow-[0_4px_12px_-1px_rgba(34,197,94,0.3)]',
-    glowColor: 'rgba(34, 197, 94, 0.6)'
+    gradient: 'from-btn-green/30 to-btn-green-deep/30 hover:from-btn-green/40 hover:to-btn-green-deep/40',
+    border: 'border-btn-green/50',
+    boxShadow: 'hover:shadow-[0_4px_12px_-1px_color-mix(in_srgb,var(--color-btn-green)_30%,transparent)]',
+    glowColor: 'color-mix(in srgb, var(--color-btn-green) 60%, transparent)'
   },
   blue: {
-    gradient: 'from-[rgba(59,130,246,0.3)] to-[rgba(37,99,235,0.3)] hover:from-[rgba(59,130,246,0.4)] hover:to-[rgba(37,99,235,0.4)]',
-    border: 'border-[rgba(59,130,246,0.5)]',
-    boxShadow: 'hover:shadow-[0_4px_12px_-1px_rgba(59,130,246,0.3)]',
-    glowColor: 'rgba(59, 130, 246, 0.6)'
+    gradient: 'from-btn-blue/30 to-btn-blue-deep/30 hover:from-btn-blue/40 hover:to-btn-blue-deep/40',
+    border: 'border-btn-blue/50',
+    boxShadow: 'hover:shadow-[0_4px_12px_-1px_color-mix(in_srgb,var(--color-btn-blue)_30%,transparent)]',
+    glowColor: 'color-mix(in srgb, var(--color-btn-blue) 60%, transparent)'
   },
   orange: {
-    gradient: 'from-[rgba(249,115,22,0.3)] to-[rgba(234,88,12,0.3)] hover:from-[rgba(249,115,22,0.4)] hover:to-[rgba(234,88,12,0.4)]',
-    border: 'border-[rgba(249,115,22,0.5)]',
-    boxShadow: 'hover:shadow-[0_4px_12px_-1px_rgba(249,115,22,0.3)]',
-    glowColor: 'rgba(249, 115, 22, 0.6)'
+    gradient: 'from-btn-orange/30 to-btn-orange-deep/30 hover:from-btn-orange/40 hover:to-btn-orange-deep/40',
+    border: 'border-btn-orange/50',
+    boxShadow: 'hover:shadow-[0_4px_12px_-1px_color-mix(in_srgb,var(--color-btn-orange)_30%,transparent)]',
+    glowColor: 'color-mix(in srgb, var(--color-btn-orange) 60%, transparent)'
   },
   amber: {
-    gradient: 'from-[rgba(234,179,8,0.3)] to-[rgba(202,138,4,0.3)] hover:from-[rgba(234,179,8,0.4)] hover:to-[rgba(202,138,4,0.4)]',
-    border: 'border-[rgba(234,179,8,0.5)]',
-    boxShadow: 'hover:shadow-[0_4px_12px_-1px_rgba(234,179,8,0.3)]',
-    glowColor: 'rgba(234, 179, 8, 0.6)'
+    gradient: 'from-btn-amber/30 to-btn-amber-deep/30 hover:from-btn-amber/40 hover:to-btn-amber-deep/40',
+    border: 'border-btn-amber/50',
+    boxShadow: 'hover:shadow-[0_4px_12px_-1px_color-mix(in_srgb,var(--color-btn-amber)_30%,transparent)]',
+    glowColor: 'color-mix(in srgb, var(--color-btn-amber) 60%, transparent)'
   },
   purple: {
-    gradient: 'from-[rgba(168,85,247,0.3)] to-[rgba(147,51,234,0.3)] hover:from-[rgba(168,85,247,0.4)] hover:to-[rgba(147,51,234,0.4)]',
-    border: 'border-[rgba(168,85,247,0.5)]',
-    boxShadow: 'hover:shadow-[0_4px_12px_-1px_rgba(168,85,247,0.3)]',
-    glowColor: 'rgba(168, 85, 247, 0.6)'
+    gradient: 'from-btn-purple/30 to-btn-purple-deep/30 hover:from-btn-purple/40 hover:to-btn-purple-deep/40',
+    border: 'border-btn-purple/50',
+    boxShadow: 'hover:shadow-[0_4px_12px_-1px_color-mix(in_srgb,var(--color-btn-purple)_30%,transparent)]',
+    glowColor: 'color-mix(in srgb, var(--color-btn-purple) 60%, transparent)'
   },
   turquoise: {
-    gradient: 'from-[rgba(45,164,170,0.3)] to-[rgba(36,131,136,0.3)] hover:from-[rgba(45,164,170,0.4)] hover:to-[rgba(36,131,136,0.4)]',
-    border: 'border-[rgba(45,164,170,0.5)]',
-    boxShadow: 'hover:shadow-[0_4px_12px_-1px_rgba(45,164,170,0.3)]',
-    glowColor: 'rgba(45, 164, 170, 0.6)'
+    gradient: 'from-btn-turquoise/30 to-btn-turquoise-deep/30 hover:from-btn-turquoise/40 hover:to-btn-turquoise-deep/40',
+    border: 'border-btn-turquoise/50',
+    boxShadow: 'hover:shadow-[0_4px_12px_-1px_color-mix(in_srgb,var(--color-btn-turquoise)_30%,transparent)]',
+    glowColor: 'color-mix(in srgb, var(--color-btn-turquoise) 60%, transparent)'
   },
   red: {
-    gradient: 'from-[rgba(239,68,68,0.3)] to-[rgba(220,38,38,0.3)] hover:from-[rgba(239,68,68,0.4)] hover:to-[rgba(220,38,38,0.4)]',
-    border: 'border-[rgba(239,68,68,0.5)]',
-    boxShadow: 'hover:shadow-[0_4px_12px_-1px_rgba(239,68,68,0.3)]',
-    glowColor: 'rgba(239, 68, 68, 0.6)'
+    gradient: 'from-btn-red/30 to-btn-red-deep/30 hover:from-btn-red/40 hover:to-btn-red-deep/40',
+    border: 'border-btn-red/50',
+    boxShadow: 'hover:shadow-[0_4px_12px_-1px_color-mix(in_srgb,var(--color-btn-red)_30%,transparent)]',
+    glowColor: 'color-mix(in srgb, var(--color-btn-red) 60%, transparent)'
   }
 } as const;
 
@@ -66,7 +68,8 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   disabled = false,
   children,
-  icon
+  icon,
+  variant = 'tinted'
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -93,6 +96,8 @@ export const Button: React.FC<ButtonProps> = ({
   }, [isHovered, disabled]);
 
   const colorConfig = colorClasses[color];
+  const isPrimary = variant === 'primary';
+  const shadow = isPrimary ? '' : 'text-shadow-sm';
 
   const renderContent = () => {
     if (children) return children;
@@ -109,7 +114,7 @@ export const Button: React.FC<ButtonProps> = ({
       return (
         <a
           href={disabled ? undefined : href}
-          className="relative z-10 text-shadow-sm pointer-events-none w-full inline-flex items-center justify-center"
+          className={`relative z-10 ${shadow} pointer-events-none w-full inline-flex items-center justify-center`}
         >
           {contentWithIcon}
         </a>
@@ -117,7 +122,7 @@ export const Button: React.FC<ButtonProps> = ({
     }
     
     return (
-      <span className="relative z-10 text-shadow-sm w-full inline-flex items-center justify-center">
+      <span className={`relative z-10 ${shadow} w-full inline-flex items-center justify-center`}>
         {contentWithIcon}
       </span>
     );
@@ -136,7 +141,7 @@ export const Button: React.FC<ButtonProps> = ({
         px-4 py-2 
         text-sm 
         font-bold 
-        text-white 
+        ${isPrimary ? 'text-primary-foreground' : 'text-fg'} 
         rounded-[4px] 
         border 
         overflow-hidden 
@@ -144,10 +149,9 @@ export const Button: React.FC<ButtonProps> = ({
         duration-300 
         ease-in-out 
         ${!disabled ? 'cursor-pointer hover:scale-105' : 'cursor-not-allowed opacity-50'}
-        bg-gradient-to-r 
-        ${colorConfig.gradient}
-        ${colorConfig.border}
-        ${!disabled && colorConfig.boxShadow}
+        ${isPrimary
+          ? 'bg-primary border-primary hover:bg-primary-hover hover:shadow-[0_4px_12px_-1px_color-mix(in_srgb,var(--color-primary)_40%,transparent)]'
+          : `bg-gradient-to-r ${colorConfig.gradient} ${colorConfig.border} ${!disabled ? colorConfig.boxShadow : ''}`}
         ${className}
       `}
       style={
@@ -161,7 +165,7 @@ export const Button: React.FC<ButtonProps> = ({
     >
       {renderContent()}
 
-      {!disabled && (
+      {!disabled && !isPrimary && (
         <div
           className={`
             absolute 

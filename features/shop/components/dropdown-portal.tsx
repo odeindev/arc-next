@@ -88,7 +88,7 @@ export const DropdownPortal: React.FC<DropdownPortalProps> = ({
       ref={dropdownRef}
       role="listbox"
       aria-orientation="vertical"
-      className="fixed z-50 overflow-hidden rounded-lg border border-slate-700 bg-slate-800 shadow-lg"
+      className="fixed z-50 overflow-hidden rounded-lg border border-line-subtle bg-surface shadow-lg"
       style={{
         top: position.top,
         left: position.left,

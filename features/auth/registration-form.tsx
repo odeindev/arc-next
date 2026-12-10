@@ -20,7 +20,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       <div>
         <label
           htmlFor="email"
-          className="block text-sm font-medium leading-6 text-white"
+          className="block text-sm font-medium leading-6 text-fg"
         >
           Электронный адрес
         </label>
@@ -30,11 +30,11 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             type="email"
             autoComplete="email"
             {...form.register("email")}
-            className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+            className="px-2 bg-field block w-full rounded-md border-0 py-1.5 text-field-fg shadow-sm focus:ring-2 focus:ring-inset focus:ring-focus sm:text-sm sm:leading-6"
           />
         </div>
         {form.formState.errors.email && (
-          <p className="mt-1 text-sm text-red-400">
+          <p className="mt-1 text-sm text-danger">
             {form.formState.errors.email.message}
           </p>
         )}
@@ -43,7 +43,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       <div>
         <label
           htmlFor="password"
-          className="block text-sm font-medium leading-6 text-white"
+          className="block text-sm font-medium leading-6 text-fg"
         >
           Пароль
         </label>
@@ -53,11 +53,11 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             type="password"
             autoComplete="new-password"
             {...form.register("password")}
-            className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+            className="px-2 bg-field block w-full rounded-md border-0 py-1.5 text-field-fg shadow-sm focus:ring-2 focus:ring-inset focus:ring-focus sm:text-sm sm:leading-6"
           />
         </div>
         {form.formState.errors.password && (
-          <p className="mt-1 text-sm text-red-400">
+          <p className="mt-1 text-sm text-danger">
             {form.formState.errors.password.message}
           </p>
         )}
@@ -66,7 +66,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
       <div>
         <label
           htmlFor="confirm-password"
-          className="block text-sm font-medium leading-6 text-white"
+          className="block text-sm font-medium leading-6 text-fg"
         >
           Подтвердите пароль
         </label>
@@ -76,18 +76,18 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
             type="password"
             autoComplete="new-password"
             {...form.register("confirmPassword")}
-            className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+            className="px-2 bg-field block w-full rounded-md border-0 py-1.5 text-field-fg shadow-sm focus:ring-2 focus:ring-inset focus:ring-focus sm:text-sm sm:leading-6"
           />
         </div>
         {form.formState.errors.confirmPassword && (
-          <p className="mt-1 text-sm text-red-400">
+          <p className="mt-1 text-sm text-danger">
             {form.formState.errors.confirmPassword.message}
           </p>
         )}
       </div>
 
       {error && (
-        <p className="text-[rgba(239,68,68,0.6)] px-4 py-1 text-center text-sm bg-slate-900 rounded-md transition-all duration-300 ease-in-out hover:bg-slate-700 hover:text-white">
+        <p className="text-danger-strong/60 px-4 py-1 text-center text-sm bg-surface-deep rounded-md transition-all duration-300 ease-in-out hover:bg-surface-raised hover:text-fg">
           {error}
         </p>
       )}

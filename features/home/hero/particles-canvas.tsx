@@ -23,12 +23,19 @@ interface Particle {
   vy: number;
 }
 
-const PARTICLE_COLOR = '103, 232, 249';
+// Цвет берётся из токена --color-spectrum-soft (app/globals.css); hex — запасной вариант
+const PARTICLE_COLOR_TOKEN = '--color-spectrum-soft';
+const PARTICLE_COLOR_FALLBACK = '#67e8f9';
+
+const readParticleColor = () =>
+  getComputedStyle(document.documentElement).getPropertyValue(PARTICLE_COLOR_TOKEN).trim() ||
+  PARTICLE_COLOR_FALLBACK;
 const VELOCITY_RANGE = 0.3;
 
 export const ParticlesCanvas = memo(function ParticlesCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameRef = useRef<number | null>(null);
+  const colorRef = useRef<string>('');
   const particlesRef = useRef<Particle[]>([]);
   const mountedRef = useRef(true);
   
@@ -62,6 +69,8 @@ export const ParticlesCanvas = memo(function ParticlesCanvas() {
     if (!canvas || !context || !mountedRef.current) return;
     
     context.clearRect(0, 0, canvas.width, canvas.height);
+    if (!colorRef.current) colorRef.current = readParticleColor();
+    const particleColor = colorRef.current;
     
     particlesRef.current.forEach(particle => {
       // Обновление позиции
@@ -75,15 +84,18 @@ export const ParticlesCanvas = memo(function ParticlesCanvas() {
       // Рисуем частицу
       context.beginPath();
       context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-      context.fillStyle = `rgba(${PARTICLE_COLOR}, ${particle.opacity})`;
+      context.fillStyle = particleColor;
+      context.globalAlpha = particle.opacity;
       context.fill();
       
       // Свечение
       context.beginPath();
       context.arc(particle.x, particle.y, particle.size + 1, 0, Math.PI * 2);
-      context.fillStyle = `rgba(${PARTICLE_COLOR}, ${particle.opacity * 0.5})`;
+      context.fillStyle = particleColor;
+      context.globalAlpha = particle.opacity * 0.5;
       context.fill();
     });
+    context.globalAlpha = 1;
     
     animationFrameRef.current = requestAnimationFrame(animateParticles);
   }, []);

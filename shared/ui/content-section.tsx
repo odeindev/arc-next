@@ -31,7 +31,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
 
   return (
     <section className={clsx(
-      'bg-lightflow bg-slate-800 py-12 md:py-16 shadow-xl relative overflow-hidden',
+      'bg-lightflow bg-surface py-12 md:py-16 shadow-xl relative overflow-hidden',
       className
     )}>
       <div className='flex flex-col items-center mb-8 md:mb-10 space-y-4'>
@@ -65,11 +65,11 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
           </div>
         )}
         <div className="text-center px-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-white">
+          <h2 className="text-3xl md:text-4xl font-bold text-fg">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-3 text-lg md:text-xl text-slate-200">
+            <p className="mt-3 text-lg md:text-xl text-fg-soft">
               {subtitle}
             </p>
           )}

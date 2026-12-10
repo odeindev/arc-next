@@ -17,7 +17,7 @@ export default async function ResetPasswordPage({
   const { token } = await params;
 
   return (
-    <div className="flex min-h-screen items-start justify-center bg-slate-900 px-4 pt-16">
+    <div className="flex min-h-screen items-start justify-center bg-surface-deep px-4 pt-16">
       <NewPasswordForm token={token} />
     </div>
   );

@@ -47,7 +47,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       onClose={handleClose}
       closing={isClosing}
       logoSrc={null}
-      contentClassName="!min-h-0 !px-6 !py-6 !bg-slate-800 !rounded-lg !text-white"
+      contentClassName="!min-h-0 !px-6 !py-6 !bg-surface !rounded-lg !text-fg"
     >
       <div className="flex items-center mb-4">
         {product.icon ? (
@@ -59,8 +59,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             className="mr-4"
           />
         ) : (
-          <div className="w-16 h-16 bg-slate-700 rounded-full mr-4 flex items-center justify-center">
-            <span className="text-amber-400 font-bold text-2xl">
+          <div className="w-16 h-16 bg-surface-raised rounded-full mr-4 flex items-center justify-center">
+            <span className="text-primary font-bold text-2xl">
               {product.name.charAt(0)}
             </span>
           </div>
@@ -68,11 +68,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
         <div>
           <h3 className="text-2xl font-bold">{product.name}</h3>
-          <p className="text-amber-400 font-bold">{product.price} ₽</p>
+          <p className="text-primary font-bold">{product.price} ₽</p>
         </div>
       </div>
 
-      <div className="border-t border-b border-slate-700 py-4 my-4">
+      <div className="border-t border-b border-line-subtle py-4 my-4">
         <p className="mb-4">{product.description}</p>
 
         {product.benefits && (
@@ -81,7 +81,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
             <ul className="list-disc pl-5 space-y-1">
               {product.benefits.map((benefit, index) => (
-                <li key={index} className="text-slate-300">
+                <li key={index} className="text-fg-secondary">
                   {benefit}
                 </li>
               ))}
@@ -100,7 +100,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           />
         ) : (
           <Button
-            color="green"
+            color="amber"
+            variant="primary"
             text="Добавить в корзину"
             className="w-2/3"
             onClick={onAddToCart}

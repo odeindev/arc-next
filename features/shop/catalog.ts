@@ -107,3 +107,15 @@ export const products: Product[] = [
     icon: "/icons/legendary-key.png",
   },
 ];
+
+/** Подборка для пустой корзины: по одному товару из каждой категории по кругу. */
+export function getSuggestions(count = 4): Product[] {
+  const byType = new Map<Product['type'], Product[]>();
+  products.forEach((p) => byType.set(p.type, [...(byType.get(p.type) ?? []), p]));
+  const queues = [...byType.values()];
+  const result: Product[] = [];
+  for (let i = 0; result.length < count && queues.some((q) => i < q.length); i++) {
+    for (const q of queues) if (i < q.length && result.length < count) result.push(q[i]);
+  }
+  return result;
+}

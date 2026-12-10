@@ -15,15 +15,15 @@ interface FeaturesSectionProps {
 export const FeaturesSection: React.FC<FeaturesSectionProps> = memo(({ className }) => {
   return (
     <section id="features" className={cn('w-full', className)} aria-labelledby="features-heading">
-      <div className="bg-gradient-to-b from-slate-800 to-slate-700">
+      <div className="bg-gradient-to-b from-surface to-surface-raised">
         <div className="container mx-auto px-4 md:px-8 py-16">
           <div className="text-center mb-16">
             <h2 
               id="features-heading"
-              className="text-white font-bold text-3xl md:text-4xl relative inline-block"
+              className="text-fg font-bold text-3xl md:text-4xl relative inline-block pb-4"
             >
               Что делает наш сервер особенным?
-              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/2 h-1 bg-amber-400 rounded-full mt-2"></span>
+              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/3 h-1 bg-primary rounded-full"></span>
             </h2>
           </div>
           
@@ -38,7 +38,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = memo(({ className
           </div>
         </div>
         {/* Декоративная линия */}
-        <div className="m-auto h-0.5 w-4/5 bg-gradient-to-r from-cyan-200 via-blue-400 to-cyan-600 rounded-full"></div>
+        <div className="m-auto h-0.5 w-4/5 bg-gradient-to-r from-spectrum-light via-info to-spectrum-deep rounded-full"></div>
         <BonusSection />
       </div>
     </section>

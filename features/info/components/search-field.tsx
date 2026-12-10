@@ -72,14 +72,14 @@ export const SearchField: React.FC<SearchFieldProps> = ({
   return (
     <div className={cn('relative', className)}>
       <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-        <Search className="text-slate-400" size={20} />
+        <Search className="text-fg-muted" size={20} />
       </div>
       
       <input
         ref={inputRef}
         type="text"
         placeholder={placeholder}
-        className="w-full pl-12 pr-12 py-3 bg-slate-800/80 text-white rounded-lg border border-slate-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 focus:outline-none transition-all"
+        className="w-full pl-12 pr-12 py-3 bg-surface/80 text-fg rounded-lg border border-line-subtle focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all"
         value={localValue}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
@@ -90,7 +90,7 @@ export const SearchField: React.FC<SearchFieldProps> = ({
         <button
           type="button"
           onClick={handleClear}
-          className="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-white transition-colors"
+          className="absolute inset-y-0 right-0 flex items-center pr-4 text-fg-muted hover:text-fg transition-colors"
           aria-label="Очистить поиск"
         >
           <X size={18} />

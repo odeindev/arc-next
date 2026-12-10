@@ -56,13 +56,13 @@ export const VerificationForm: React.FC<VerificationFormProps> = ({
   return (
     <form className="space-y-6" onSubmit={onSubmit}>
       <div>
-        <p className="text-sm text-gray-300 mb-4">
+        <p className="text-sm text-fg-secondary mb-4">
           Мы отправили код подтверждения на адрес {email}. Пожалуйста, введите
           его ниже для завершения регистрации.
         </p>
         <label
           htmlFor="verification-code"
-          className="block text-sm font-medium leading-6 text-white"
+          className="block text-sm font-medium leading-6 text-fg"
         >
           Код подтверждения
         </label>
@@ -71,18 +71,18 @@ export const VerificationForm: React.FC<VerificationFormProps> = ({
             id="verification-code"
             type="text"
             {...form.register("code")}
-            className="px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+            className="px-2 bg-field block w-full rounded-md border-0 py-1.5 text-field-fg shadow-sm focus:ring-2 focus:ring-inset focus:ring-focus sm:text-sm sm:leading-6"
           />
         </div>
         {form.formState.errors.code && (
-          <p className="mt-1 text-sm text-red-400">
+          <p className="mt-1 text-sm text-danger">
             {form.formState.errors.code.message}
           </p>
         )}
       </div>
 
       {error && (
-        <p className="text-[rgba(239,68,68,0.6)] px-4 py-1 text-center text-sm bg-slate-900 rounded-md transition-all duration-300 ease-in-out hover:bg-slate-700 hover:text-white">
+        <p className="text-danger-strong/60 px-4 py-1 text-center text-sm bg-surface-deep rounded-md transition-all duration-300 ease-in-out hover:bg-surface-raised hover:text-fg">
           {error}
         </p>
       )}
@@ -100,7 +100,7 @@ export const VerificationForm: React.FC<VerificationFormProps> = ({
           type="button"
           onClick={handleResend}
           disabled={cooldown > 0 || isResending}
-          className="text-slate-300 underline underline-offset-2 transition-colors hover:text-white disabled:cursor-not-allowed disabled:no-underline disabled:text-slate-500"
+          className="text-fg-secondary underline underline-offset-2 transition-colors hover:text-fg disabled:cursor-not-allowed disabled:no-underline disabled:text-fg-subtle"
         >
           {isResending
             ? "Отправка..."
@@ -108,8 +108,8 @@ export const VerificationForm: React.FC<VerificationFormProps> = ({
               ? `Отправить код ещё раз (${cooldown} с)`
               : "Отправить код ещё раз"}
         </button>
-        {resendInfo && <p className="mt-2 text-slate-400">{resendInfo}</p>}
-        {resendError && <p className="mt-2 text-red-400">{resendError}</p>}
+        {resendInfo && <p className="mt-2 text-fg-muted">{resendInfo}</p>}
+        {resendError && <p className="mt-2 text-danger">{resendError}</p>}
       </div>
     </form>
   );

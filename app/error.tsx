@@ -9,10 +9,10 @@ export const ServerErrorPage = () => (
     description="Что-то пошло не так. Пожалуйста, попробуйте позже."
     buttonColor="amber"
     decorationColors={{
-      primary: 'orange-700',
-      secondary: 'amber-600'
+      primary: 'bg-warning-deep',
+      secondary: 'bg-primary-deep'
     }}
-    decorationGradient="from-amber-500 to-orange-500"
+    decorationGradient="from-primary-hover to-warning-strong"
   />
 );
   

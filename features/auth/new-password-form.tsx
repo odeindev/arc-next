@@ -12,7 +12,7 @@ interface NewPasswordFormProps {
 }
 
 const inputClassName =
-  "px-2 bg-amber-50 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6";
+  "px-2 bg-field block w-full rounded-md border-0 py-1.5 text-field-fg shadow-sm focus:ring-2 focus:ring-inset focus:ring-focus sm:text-sm sm:leading-6";
 
 export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
   const router = useRouter();
@@ -21,20 +21,20 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
   const { errors } = form.formState;
 
   return (
-    <div className="w-full max-w-md rounded-xl bg-slate-800 p-8 shadow-xl">
-      <h1 className="mb-6 text-center text-2xl font-semibold text-white">
+    <div className="w-full max-w-md rounded-xl bg-surface p-8 shadow-xl">
+      <h1 className="mb-6 text-center text-2xl font-semibold text-fg">
         Новый пароль
       </h1>
 
       {status === "checking" && (
-        <p className="text-center text-sm text-slate-300">
+        <p className="text-center text-sm text-fg-secondary">
           Проверяем ссылку...
         </p>
       )}
 
       {status === "invalid" && (
         <div className="space-y-6 text-center">
-          <p className="text-sm text-red-400">
+          <p className="text-sm text-danger">
             Ссылка недействительна или уже использована. Запросите новую.
           </p>
           <div className="flex justify-around">
@@ -52,7 +52,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium leading-6 text-white"
+              className="block text-sm font-medium leading-6 text-fg"
             >
               Новый пароль
             </label>
@@ -67,7 +67,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
               />
             </div>
             {errors.password && (
-              <p className="mt-1 text-sm text-red-400">
+              <p className="mt-1 text-sm text-danger">
                 {errors.password.message}
               </p>
             )}
@@ -76,7 +76,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="block text-sm font-medium leading-6 text-white"
+              className="block text-sm font-medium leading-6 text-fg"
             >
               Повторите пароль
             </label>
@@ -91,14 +91,14 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
               />
             </div>
             {errors.confirmPassword && (
-              <p className="mt-1 text-sm text-red-400">
+              <p className="mt-1 text-sm text-danger">
                 {errors.confirmPassword.message}
               </p>
             )}
           </div>
 
           {error && (
-            <p className="text-red-400 px-4 py-2 text-center text-sm bg-slate-900 rounded-md">
+            <p className="text-danger px-4 py-2 text-center text-sm bg-surface-deep rounded-md">
               {error}
             </p>
           )}
@@ -115,7 +115,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
 
       {status === "success" && (
         <div className="space-y-6 text-center">
-          <p className="text-sm text-green-400">
+          <p className="text-sm text-success">
             Пароль изменён. Теперь можно войти.
           </p>
           <div className="flex justify-around">

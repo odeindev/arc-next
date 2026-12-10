@@ -7,10 +7,10 @@ export const ForbiddenPage = () => (
     description="У вас нет прав для доступа к этой странице."
     buttonColor="orange"
     decorationColors={{
-      primary: 'red-700',
-      secondary: 'red-600'
+      primary: 'bg-danger-deep',
+      secondary: 'bg-danger-strong'
     }}
-    decorationGradient="from-red-500 to-red-800"
+    decorationGradient="from-danger-strong to-danger-deep"
   />
 );
 

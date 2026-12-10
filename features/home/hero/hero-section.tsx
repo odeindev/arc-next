@@ -180,21 +180,21 @@ export const HeroSection = ({
             isVisible ? "opacity-100 transform translate-y-0" : "opacity-0 transform -translate-y-10"
           )}>
             <div className="mb-6 md:mb-10 relative">
-              <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-2 text-white">
+              <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-2 text-fg">
                 Добро пожаловать на
               </h1>
               <div className="relative inline-block">
-                <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-4 text-white font-chakra-petch">
-                  <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-cyan-400 text-transparent bg-clip-text">
+                <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-4 text-fg font-chakra-petch">
+                  <span className="bg-gradient-to-r from-spectrum-soft via-info to-spectrum text-transparent bg-clip-text">
                     ARC CRAFT
                   </span>
                 </h1>
-                <div className="h-1 w-full bg-gradient-to-r from-cyan-200 via-blue-400 to-cyan-600 rounded-full"></div>
+                <div className="h-1 w-full bg-gradient-to-r from-spectrum-light via-info to-spectrum-deep rounded-full"></div>
               </div>
             </div>
 
             <p className={cn(
-              "font-normal text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-6 text-slate-100 font-mulish transition-all duration-1000 delay-300",
+              "font-normal text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-6 text-fg-soft font-mulish transition-all duration-1000 delay-300",
               isVisible ? "opacity-100 transform translate-y-0" : "opacity-0 transform translate-y-10"
             )}>
              Погрузитесь в мир тайн и вдохновения, где каждая идея оживает, а единомышленники становятся вашей силой. 
@@ -212,8 +212,8 @@ export const HeroSection = ({
                   className={cn(
                     "w-2 h-2 rounded-full transition-all duration-300",
                     carouselState.currentImageIndex === image.id 
-                      ? "bg-cyan-400 w-6" 
-                      : "bg-gray-400/50 hover:bg-gray-300/70"
+                      ? "bg-spectrum w-6" 
+                      : "bg-surface-active/50 hover:bg-surface-active/70"
                   )}
                   onClick={() => handleSlideChange(image.id)}
                   aria-label={`Перейти к изображению ${image.id}`}

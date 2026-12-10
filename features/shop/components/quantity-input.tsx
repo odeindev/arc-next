@@ -92,7 +92,7 @@ export const QuantityInput: React.FC<QuantityInputProps> = ({
   };
 
   const btnBase =
-    "flex h-10 w-10 items-center justify-center bg-slate-700 text-white transition-colors";
+    "flex h-10 w-10 items-center justify-center bg-surface-raised text-fg transition-colors";
 
   return (
     <div className="flex flex-col items-start gap-1">
@@ -105,7 +105,7 @@ export const QuantityInput: React.FC<QuantityInputProps> = ({
           className={`${btnBase} rounded-l-lg ${
             value <= min
               ? "cursor-not-allowed opacity-50"
-              : "hover:bg-slate-600 active:bg-slate-500"
+              : "hover:bg-surface-hover active:bg-surface-active"
           }`}
         >
           −
@@ -125,7 +125,7 @@ export const QuantityInput: React.FC<QuantityInputProps> = ({
           aria-valuenow={value}
           aria-invalid={error ? true : undefined}
           aria-errormessage={error ? errorId : undefined}
-          className="h-10 w-12 border-x border-slate-600 bg-slate-800 text-center text-white focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+          className="h-10 w-12 border-x border-line bg-surface text-center text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
         />
 
         <button
@@ -136,7 +136,7 @@ export const QuantityInput: React.FC<QuantityInputProps> = ({
           className={`${btnBase} rounded-r-lg ${
             value >= max
               ? "cursor-not-allowed opacity-50"
-              : "hover:bg-slate-600 active:bg-slate-500"
+              : "hover:bg-surface-hover active:bg-surface-active"
           }`}
         >
           +
@@ -148,7 +148,7 @@ export const QuantityInput: React.FC<QuantityInputProps> = ({
           id={errorId}
           role="alert"
           aria-live="assertive"
-          className="text-xs text-red-400"
+          className="text-xs text-danger"
         >
           {error}
         </p>

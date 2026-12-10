@@ -1,8 +1,8 @@
-// /src/widgets/hero/lib/image-preload.ts
+// features/home/hero/image-preload.ts
 
 // Утилита для предзагрузки изображений
 
-import { getImagePath } from "../model/constants";
+import { getImagePath } from "./constants";
 
 // Добавляем кэш для хранения загруженных изображений
 // и предотвращения повторной загрузки одних и тех же ресурсов

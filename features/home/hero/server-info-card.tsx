@@ -2,7 +2,7 @@
 
 import { cn } from '@/shared/lib/utils';
 import { Check, Copy, Server } from 'lucide-react';
-import { ServerInfoProps } from '../model/types';
+import { ServerInfoProps } from './types';
 
 // =====================================================
 // КОНСТАНТЫ

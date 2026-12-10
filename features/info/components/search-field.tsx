@@ -1,4 +1,4 @@
-// @app/components/shared/ui/search-field.tsx
+// features/info/components/search-field.tsx
 'use client'
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';

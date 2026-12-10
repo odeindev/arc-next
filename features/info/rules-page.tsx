@@ -1,4 +1,4 @@
-// @components/pages/rules-page.tsx
+// features/info/rules-page.tsx
 'use client'
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -6,14 +6,14 @@ import { cn } from '@/shared/lib/utils';
 import { AlertTriangle } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { ContentSection } from '../../shared/ui/content-section';
-import { SearchField } from '../shared/ui/search-field';
+import { SearchField } from './components/search-field';
 import { SectionHeader } from '../../shared/ui/section-header';
-import { ScrollTopButton } from '../shared/ui/scroll-top-button';
-import { useScrollToTop, useActiveSection } from '../hooks/useScroll';
-import { useDebounce } from '../hooks/useDebounce';
+import { ScrollTopButton } from './components/scroll-top-button';
+import { useScrollToTop, useActiveSection } from './use-scroll';
+import { useDebounce } from './use-debounce';
 
 // Динамический импорт компонента RuleSection для разделения кода
-const RuleSection = dynamic(() => import('../shared/ui/rule-section'), {
+const RuleSection = dynamic(() => import('./components/rule-section'), {
   ssr: false,
   loading: () => <div className="h-32 bg-slate-700/20 rounded-lg animate-pulse" />
 });

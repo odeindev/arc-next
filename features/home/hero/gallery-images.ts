@@ -1,4 +1,4 @@
-//@public/images/index.ts
+// features/home/hero/gallery-images.ts
 
 export const IMAGE_PATHS = {
     GALLERY_BASE: '/images', // URL путь относительно корня сайта (не путь импорта)

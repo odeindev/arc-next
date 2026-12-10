@@ -1,11 +1,11 @@
-// @components/widgets/features/feature-card.tsx
+// features/home/feature-card.tsx
 
 'use client';
 
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import type { FeatureItemProps } from '@/public/data/features';
+import type { FeatureItemProps } from '@/features/home/features-data';
 
 type FeatureCardProps = FeatureItemProps & {
   index: number;

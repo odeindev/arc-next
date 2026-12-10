@@ -1,8 +1,8 @@
-// /src/widgets/hero/lib/parallax.ts
+// features/home/hero/parallax.ts
 
 // Утилита для расчета параллакс-эффекта
 
-import { PARALLAX_FACTOR, PARALLAX_SCALE_FACTOR } from "../model/constants";
+import { PARALLAX_FACTOR, PARALLAX_SCALE_FACTOR } from "./constants";
 
 /**
  * Расчет стилей для параллакс-эффекта

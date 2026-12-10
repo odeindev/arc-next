@@ -1,4 +1,4 @@
-// /src/widgets/hero/ui/particles-canvas.tsx
+// features/home/hero/particles-canvas.tsx
 
 'use client';
 
@@ -11,7 +11,7 @@ import {
   PARTICLE_SIZE_MIN,
   PARTICLE_SPEED_MAX,
   PARTICLE_SPEED_MIN 
-} from '../model/constants';
+} from './constants';
 
 interface Particle {
   x: number;

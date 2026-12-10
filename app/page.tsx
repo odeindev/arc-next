@@ -1,5 +1,5 @@
-import { FeaturesSection } from "@/components/widgets/features/features-section";
-import { HeroSection } from "@/components/widgets/hero/ui/hero-section";
+import { FeaturesSection } from "@/features/home/features-section";
+import { HeroSection } from "@/features/home/hero/hero-section";
 
 import React from "react";
 

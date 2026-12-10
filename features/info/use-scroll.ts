@@ -1,4 +1,4 @@
-// components/hooks/useScroll.ts
+// features/info/use-scroll.ts
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 const HIGHLIGHT_DURATION = 2000; // Время подсветки секции в мс

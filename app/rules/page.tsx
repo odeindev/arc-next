@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import RulesPage from '@/components/pages/rules-page';
+import RulesPage from '@/features/info/rules-page';
 
 export default function Page() {
   return <RulesPage />;

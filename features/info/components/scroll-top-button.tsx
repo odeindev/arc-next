@@ -1,4 +1,4 @@
-// @app/components/shared/ui/scroll-top-button.tsx
+// features/info/components/scroll-top-button.tsx
 'use client'
 
 import React from 'react';

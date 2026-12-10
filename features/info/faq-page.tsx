@@ -1,4 +1,4 @@
-// @components/pages/faq-page.tsx
+// features/info/faq-page.tsx
 'use client'
 
 import React, { useState, useRef, useMemo, useEffect } from 'react';
@@ -6,14 +6,14 @@ import { cn } from '@/shared/lib/utils';
 import { HelpCircle } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { ContentSection } from '../../shared/ui/content-section';
-import { SearchField } from '../shared/ui/search-field';
+import { SearchField } from './components/search-field';
 import { SectionHeader } from '../../shared/ui/section-header';
-import { ScrollTopButton } from '../shared/ui/scroll-top-button';
-import { useScrollToTop } from '../hooks/useScroll';
-import { useDebounce } from '../hooks/useDebounce';
+import { ScrollTopButton } from './components/scroll-top-button';
+import { useScrollToTop } from './use-scroll';
+import { useDebounce } from './use-debounce';
 
 // Динамический импорт компонента FAQItem для разделения кода
-const FAQItem = dynamic(() => import('../shared/ui/faq-item'), {
+const FAQItem = dynamic(() => import('./components/faq-item'), {
   ssr: false, // Отключаем SSR для этого компонента, так как он используется только на клиенте
   loading: () => <div className="h-16 bg-slate-700/20 rounded-lg animate-pulse" />
 });

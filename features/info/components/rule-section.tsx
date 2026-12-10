@@ -1,4 +1,4 @@
-// components/shared/ui/rule-section.tsx
+// features/info/components/rule-section.tsx
 import React from 'react';
 import { cn } from '@/shared/lib/utils';
 import dynamic from 'next/dynamic';

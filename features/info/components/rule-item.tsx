@@ -1,4 +1,4 @@
-// components/shared/ui/rule-item.tsx
+// features/info/components/rule-item.tsx
 import React, { useMemo } from 'react';
 
 interface RuleItemProps {

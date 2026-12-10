@@ -1,17 +1,17 @@
-//components/shared/hero-section.tsx
+// features/home/hero/hero-section.tsx
 
 'use client';
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { cn } from '@/shared/lib/utils';
-import { HeroProps, CarouselState } from '@/components/widgets/hero/model/types';
-import { ImageCarousel } from '@/components/widgets/hero/ui/image-carousel';
-import { ParticlesCanvas } from '@/components/widgets/hero/ui/particles-canvas';
-import { ServerInfoCard } from '@/components/widgets/hero/ui/server-info-card';
-import { calculateParallaxStyles } from '@/components/widgets/hero/lib/parallax';
-import { CAROUSEL_IMAGE_COUNT, CAROUSEL_TRANSITION_DURATION } from '@/components/widgets/hero/model/constants';
-import { preloadImage, clearPreloadCache } from '@/components/widgets/hero/lib/image-preload';
-import { GALLERY_IMAGES_AVIF } from '@/public/images/index';
+import { HeroProps, CarouselState } from '@/features/home/hero/types';
+import { ImageCarousel } from '@/features/home/hero/image-carousel';
+import { ParticlesCanvas } from '@/features/home/hero/particles-canvas';
+import { ServerInfoCard } from '@/features/home/hero/server-info-card';
+import { calculateParallaxStyles } from '@/features/home/hero/parallax';
+import { CAROUSEL_IMAGE_COUNT, CAROUSEL_TRANSITION_DURATION } from '@/features/home/hero/constants';
+import { preloadImage, clearPreloadCache } from '@/features/home/hero/image-preload';
+import { GALLERY_IMAGES_AVIF } from '@/features/home/hero/gallery-images';
 
 // Константы
 const DELAYS = {

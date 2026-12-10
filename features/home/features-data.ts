@@ -1,4 +1,4 @@
-//@public/data/content/features.ts
+// features/home/features-data.ts
   
 export interface FeatureItemProps {
     imgURL: string;

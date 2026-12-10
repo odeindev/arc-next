@@ -1,4 +1,4 @@
-// @components/shared/ui/faq-item.tsx
+// features/info/components/faq-item.tsx
 import React, { useRef, useMemo } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';

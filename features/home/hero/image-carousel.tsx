@@ -1,12 +1,12 @@
-// /src/widgets/hero/ui/image-carousel.tsx
+// features/home/hero/image-carousel.tsx
 
 'use client';
 
 import { memo } from 'react';
 import Image from 'next/image';
 import { cn } from '@/shared/lib/utils';
-import { CarouselState } from '../model/types';
-import { getImagePath, getImageAlt } from '../model/constants';
+import { CarouselState } from './types';
+import { getImagePath, getImageAlt } from './constants';
 
 interface ImageCarouselProps {
   parallaxStyles: React.CSSProperties;

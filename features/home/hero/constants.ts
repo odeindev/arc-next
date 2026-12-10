@@ -1,6 +1,6 @@
-// /src/widgets/hero/model/constants.ts
+// features/home/hero/constants.ts
 
-import { GALLERY_IMAGES_AVIF } from '@/public/images/index';
+import { GALLERY_IMAGES_AVIF } from '@/features/home/hero/gallery-images';
 
 // Настройки частиц
 export const PARTICLE_COUNT = 50;

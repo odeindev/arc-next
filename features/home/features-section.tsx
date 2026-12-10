@@ -1,10 +1,10 @@
-// @components/widgets/features/features-section.tsx
+// features/home/features-section.tsx
 
 'use client';
 
 import React, { memo } from 'react';
 import { cn } from '@/shared/lib/utils';
-import { ServerFeaturesData } from '@/public/data/features';
+import { ServerFeaturesData } from '@/features/home/features-data';
 import { FeatureCard } from './feature-card';
 import { BonusSection } from './bonus-section';
 

@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import FAQPage from '@/components/pages/faq-page';
+import FAQPage from '@/features/info/faq-page';
 
 export default function Page() {
   return <FAQPage />;

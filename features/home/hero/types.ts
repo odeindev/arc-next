@@ -1,4 +1,4 @@
-// /src/widgets/hero/model/types.ts
+// features/home/hero/types.ts
 
 // Типы для компонентов секции Hero
 

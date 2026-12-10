@@ -1,4 +1,4 @@
-// @components/widgets/features/bonus-section.tsx
+// features/home/bonus-section.tsx
 
 "use client";
 

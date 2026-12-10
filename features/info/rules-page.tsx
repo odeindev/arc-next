@@ -43,7 +43,7 @@ export const RulesPage: React.FC<RulesPageProps> = ({ sections, className }) => 
       headerIcon={AlertTriangle}
       headerExtra={navigation}
       searchPlaceholder="Поиск по правилам..."
-      panelClassName="bg-surface-raised/70"
+      panelClassName="bg-surface-raised"
       sections={sections}
       getSearchTexts={getRuleSearchTexts}
       renderSections={(filtered, query) =>

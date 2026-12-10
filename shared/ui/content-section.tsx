@@ -31,7 +31,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
 
   return (
     <section className={clsx(
-      'bg-lightflow bg-surface py-12 md:py-16 shadow-xl relative overflow-hidden',
+      'greek-columns bg-stone bg-surface py-12 md:py-16 shadow-xl relative overflow-hidden',
       className
     )}>
       <div className='flex flex-col items-center mb-8 md:mb-10 space-y-4'>
@@ -49,14 +49,14 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                 {...({ fetchPriority: 'high' } as ExtendedVideoProps)}
                 width={80}
                 height={80}
-                className="mx-auto transition-all duration-500 hover:scale-105"
+                className="mx-auto"
               />
             ) : (
               /* Рендерим обычную картинку/гифку */
               <Image
                 src={iconSrc}
                 alt={iconAlt}
-                className="mx-auto transition-all duration-500 hover:scale-105 animate-pulse"
+                className="mx-auto"
                 width={80}
                 height={80}
                 priority={true}

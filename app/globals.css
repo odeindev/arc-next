@@ -18,8 +18,8 @@
   --color-page: #090b12;              /* фон <body> */
   --color-surface-deep: #0f121c;  /* утопленные блоки, инпуты-коды */
   --color-surface: #161a27;       /* основной фон секций и карточек */
-  --color-surface-raised: #202536;/* приподнятые блоки внутри секций */
-  --color-surface-hover: #2b3146; /* hover/градиенты поверх raised */
+  --color-surface-raised: #242a3d;/* приподнятые блоки внутри секций */
+  --color-surface-hover: #30374e; /* hover/градиенты поверх raised */
   --color-surface-active: #4a5270;/* сильный hover/active */
   --color-scrim: var(--color-black);             /* затемнение под модалками, оверлеи на фото */
   --color-highlight: var(--color-white);         /* светлые полупрозрачные подсветки (bg-highlight/10) */
@@ -165,4 +165,35 @@ body::-webkit-scrollbar-corner { background-color: var(--color-scroll-track) !im
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ── Греческий мотив спавна: меандр под шапкой и колонны по краям ── */
+.bg-stone {
+  background-image:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyMCcgc2hhcGUtcmVuZGVyaW5nPSdjcmlzcEVkZ2VzJz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nNCcgeT0nMCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzgnIHk9JzAnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScxMicgeT0nMCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzE2JyB5PScwJyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nMCcgeT0nNCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzE2JyB5PSc0JyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nMCcgeT0nOCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzgnIHk9JzgnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScxMicgeT0nOCcgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzE2JyB5PSc4JyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nMCcgeT0nMTInIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PSc4JyB5PScxMicgd2lkdGg9JzQnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzAnIHk9JzE2JyB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjNWI2NDg1Jy8+PHJlY3QgeD0nOCcgeT0nMTYnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScxMicgeT0nMTYnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScxNicgeT0nMTYnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48cmVjdCB4PScyMCcgeT0nMTYnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnIGZpbGw9JyM1YjY0ODUnLz48L3N2Zz4="),
+    radial-gradient(ellipse 60rem 30rem at 50% 0, color-mix(in srgb, var(--color-surface-active) 28%, transparent), transparent);
+  background-position: left 0 top 12px, top center;
+  background-size: 24px 20px, 100% 100%;
+  background-repeat: repeat-x, no-repeat;
+}
+
+/* Колонны видны только там, где по бокам есть свободное место */
+@media (min-width: 1360px) {
+  .greek-columns::before,
+  .greek-columns::after {
+    content: "";
+    position: absolute;
+    top: 56px;
+    bottom: 0;
+    width: 96px;
+    pointer-events: none;
+    background:
+      url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc5NicgaGVpZ2h0PSc1Nicgc2hhcGUtcmVuZGVyaW5nPSdjcmlzcEVkZ2VzJz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nOTYnIGhlaWdodD0nMTInIGZpbGw9JyM0NTRjNjYnLz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nOTYnIGhlaWdodD0nNCcgZmlsbD0nIzViNjQ4NScvPjxyZWN0IHg9JzgnIHk9JzEyJyB3aWR0aD0nODAnIGhlaWdodD0nMTInIGZpbGw9JyMzOTQwNTgnLz48cmVjdCB4PScxMicgeT0nMjQnIHdpZHRoPSc3MicgaGVpZ2h0PSc4JyBmaWxsPScjOGE1NDQ0Jy8+PHJlY3QgeD0nMTYnIHk9JzMyJyB3aWR0aD0nNjQnIGhlaWdodD0nMTInIGZpbGw9JyMzOTQwNTgnLz48cmVjdCB4PScxNicgeT0nNDQnIHdpZHRoPSc2NCcgaGVpZ2h0PScxMicgZmlsbD0nIzJjMzI0NicvPjwvc3ZnPg==") top center / 96px 56px no-repeat,
+      linear-gradient(90deg, #2c3246 0 12px, #1d2231 12px 16px, #2c3246 16px 28px, #1d2231 28px 32px,
+        #272d40 32px 44px, #1d2231 44px 48px, #222738 48px 64px) center 56px / 64px 100% no-repeat;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+  .greek-columns::before { left: max(24px, calc(25% - 18rem - 48px)); }
+  .greek-columns::after { right: max(24px, calc(25% - 18rem - 48px)); }
 }
